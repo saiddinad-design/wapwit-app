@@ -235,3 +235,36 @@
 .lang-switch button{height:28px}
 @media(max-width:400px){.app-bar .brand img{width:110px;height:auto}.site-link{padding:0 10px}}
 .site-link::after{content:none;display:none}
+
+/* ===== Polish v1: same layout and navy, more depth and craft ===== */
+.wapwit-app{--soft:0 1px 2px rgb(10 25 80/.05),0 10px 26px rgb(10 25 80/.07);--radius:18px}
+/* Bottom menu: active item gets a soft navy pill behind its icon instead of the thin underline */
+.app-dock button[aria-current=page]::after{display:none}
+.wapwit-app .app-dock button .dock-mark{box-sizing:content-box;padding:4px 16px;border-radius:999px;transition:background .2s,color .2s}
+.wapwit-app .app-dock button[aria-current=page] .dock-mark{background:#e3eaff;color:var(--brand-blue);stroke-width:1.9}
+.wapwit-app .app-dock .dock-create .dock-mark{padding:6px;border-radius:12px;box-shadow:0 6px 14px rgb(0 36 156/.28)}
+.wapwit-app .app-dock{backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);background:rgb(255 255 255/.92)}
+/* Cards: shadow instead of grey outline, a little rounder */
+.closet-stat,.count-card,.wardrobe-summary,.closet-tile,.week-shortcuts .button:not(.primary){border-color:transparent!important;box-shadow:var(--soft);border-radius:var(--radius)}
+.wardrobe-summary{background:var(--paper)}
+.count-card{background:var(--brand-tint);box-shadow:none}
+.closet-stat strong,.count-card strong{font-family:var(--app-heading);color:var(--brand-blue)}
+.closet-stat strong{font-size:30px}
+/* Daily goal card becomes the hero: navy gradient, white text */
+.daily-card{border:0;border-radius:22px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#2b52d6 0%,var(--brand-blue) 48%,#00186b 100%);box-shadow:0 14px 30px rgb(0 36 156/.28);position:relative;overflow:hidden}
+.daily-card::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;border:22px solid rgb(135 201 235/.14);pointer-events:none}
+.daily-card .muted{color:#c9d6ff}
+.daily-streak{background:#fff;color:var(--brand-blue)}
+.daily-streak span{color:var(--brand-blue)}
+.daily-dots span{background:rgb(255 255 255/.22)}
+.daily-dots span.on{background:var(--brand-sky)}
+.daily-card .button.primary{background:#fff;color:var(--brand-blue);border-color:#fff;position:relative;z-index:1}
+/* Category boxes show a small photo of a piece from that category */
+.count-card{position:relative;min-height:96px;padding-right:66px}
+.count-thumb{position:absolute;right:8px;top:50%;width:52px;height:64px;transform:translateY(-50%);border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 4px 10px rgb(10 25 80/.08)}
+@media (max-width:520px){.count-card{padding-right:60px}.count-thumb{width:46px;height:58px}}
+/* Wardrobe tiles: photo fills the top with rounded corners */
+.closet-tile{overflow:hidden;background:var(--paper)}
+.closet-tile img{border-radius:14px}
+/* Week rows read as cards */
+.week-list .week-row{background:var(--paper);border:0!important;border-radius:var(--radius);box-shadow:var(--soft);padding:14px 16px;margin-bottom:10px}

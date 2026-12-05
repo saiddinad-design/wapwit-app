@@ -24,7 +24,8 @@ function wardrobeSummary(){
   const inCategory=kept.filter(entry=>entry.category===category);
   if(!inCategory.length)return '';
   const wornHere=inCategory.filter(entry=>wearCount(entry)>0).length;
-  return '<button class="count-card" data-closet-category="'+category+'" aria-pressed="'+(closetCategory===category)+'"><strong>'+inCategory.length+'</strong><span>'+categoryLabels[category]+'</span><small>'+L(wornHere+' worn · '+(inCategory.length-wornHere)+' not yet',wornHere+' giyildi · '+(inCategory.length-wornHere)+' giyilmedi')+'</small></button>';
+  const thumb=inCategory.find(hasPhoto);
+  return '<button class="count-card" data-closet-category="'+category+'" aria-pressed="'+(closetCategory===category)+'">'+(thumb?'<img class="count-thumb" src="'+escapeHtml(thumb.image||sampleGarmentPhotos[thumb.id])+'" alt="" loading="lazy">':'')+'<strong>'+inCategory.length+'</strong><span>'+categoryLabels[category]+'</span><small>'+L(wornHere+' worn · '+(inCategory.length-wornHere)+' not yet',wornHere+' giyildi · '+(inCategory.length-wornHere)+' giyilmedi')+'</small></button>';
  }).join('');
  return '<section class="wardrobe-summary" aria-label="Wardrobe summary">'+
   '<div class="summary-line"><p>'+L('<strong>'+kept.length+'</strong> pieces in your wardrobe · <strong>'+worn+'</strong> worn · <strong>'+(kept.length-worn)+'</strong> not worn yet','Dolabında <strong>'+kept.length+'</strong> parça · <strong>'+worn+'</strong> giyildi · <strong>'+(kept.length-worn)+'</strong> hiç giyilmedi')+'</p>'+
