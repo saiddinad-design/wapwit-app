@@ -48,9 +48,8 @@ function renderCloset(){
  const query=closetQuery.toLocaleLowerCase(L('en','tr'));
  const items=pool.filter(entry=>(!closetCategory||entry.category===closetCategory)&&(!query||entry.name.toLocaleLowerCase('en').includes(query)||t(entry.name).toLocaleLowerCase('tr').includes(query)));
  const hasOwn=state.items.some(entry=>!menIds.has(entry.id)&&!womenIds.has(entry.id));
- app.innerHTML=closetHead()+dailyCard()+
+ app.innerHTML=homeTop()+
   (hasOwn?'':'<p class="muted sample-note">'+L('Sample pieces · add your own clothes and they’ll show up here.','Örnek parçalar · kendi kıyafetlerini ekleyince burada görünecek.')+'</p>')+
-  wardrobeSummary()+
   '<div class="chips"><button class="chip" data-filter="active" aria-pressed="'+!showingLetGo+'">'+L('In my wardrobe','Dolabımda')+' ('+keptItems().length+')</button><button class="chip" data-filter="sell" aria-pressed="'+showingLetGo+'">'+L('Let go','Elden çıkacaklar')+' ('+letGoItems().length+')</button>'+
   (closetCategory?'<button class="chip" data-closet-category="">'+categoryLabels[closetCategory]+' ×</button>':'')+'</div>'+
   (showingLetGo?'<p class="muted let-go-note">'+L('Pieces you’ve decided to sell, give away or pass on. They stay out of styling until you bring them back.','Satmaya, hediye etmeye ya da bağışlamaya karar verdiğin parçalar. Geri alana kadar kombinlere girmezler.')+'</p>':'')+
@@ -145,6 +144,8 @@ function wardrobeDetailExtras(entry){
 
 function handleWardrobeClick(d){
  if(d.sortStart!==undefined){startSort();return true;}
+ if(d.nextPick!==undefined){todayPick+=1;render();return true;}
+ if(d.woreLook!==undefined){woreLook(Number(d.woreLook));return true;}
  if(d.sortChoice){sortChoose(d.sortChoice);return true;}
  if(d.sortLetgo!==undefined){filter='sell';closetCategory='';closetQuery='';page='closet';render();return true;}
  if(d.closetCategory!==undefined){closetCategory=closetCategory===d.closetCategory?'':d.closetCategory;render();return true;}
@@ -202,4 +203,55 @@ function closetHead(){
  const stat=(value,label)=>'<div class="closet-stat"><strong>'+value+'</strong><span>'+label+'</span></div>';
  return '<section class="closet-head"><div class="closet-title"><h1>'+L('My wardrobe','Dolabım')+'</h1>'+editSwitch()+'</div>'+
   '<div class="closet-stats">'+stat(own,L('My pieces','Parçalarım'))+stat(state.favorites.length,L('Saved looks','Kayıtlı kombinler'))+stat(state.boards.length,L('Boards','Panolar'))+'</div></section>';
+}
+
+// ===== Home v2: greeting, week strip, bento cards, today's look, categories =====
+let todayPick=0;
+const photoOf=entry=>entry&&(entry.image||sampleGarmentPhotos[entry.id]);
+function weekStrip(){
+ const now=new Date(); const dow=(now.getDay()+6)%7;
+ const names=L('Mon Tue Wed Thu Fri Sat Sun','Pzt Sal Çar Per Cum Cmt Paz').split(' ');
+ let html='';
+ for(let i=0;i<7;i++){
+  const offset=i-dow; const date=new Date(now); date.setDate(now.getDate()+offset);
+  const planned=Boolean(state.schedule&&state.schedule[dayKey(offset)]);
+  html+='<button class="wk-day'+(offset===0?' on':'')+(planned?' dot':'')+'" data-page="week" aria-label="'+date.toLocaleDateString(L('en-GB','tr-TR'),{weekday:'long',day:'numeric',month:'long'})+'">'+names[i]+'<b>'+date.getDate()+'</b><i></i></button>';
+ }
+ return html;
+}
+function greeting(){const h=new Date().getHours();return h<12?L('Good morning','Günaydın'):h<18?L('Good afternoon','İyi günler'):L('Good evening','İyi akşamlar');}
+function homeTop(){
+ const kept=keptItems(); const unworn=kept.filter(entry=>!wearCount(entry)).length;
+ const day=todayActivity(); const done=Math.min(day.added,dailyGoal); const streak=streakDays();
+ const own=state.items.find(entry=>!menIds.has(entry.id)&&!womenIds.has(entry.id)&&entry.image);
+ const avatar=own?own.image:'wapwit-icon.png';
+ const topPiece=kept.find(entry=>entry.category==='Top'&&photoOf(entry))||kept.find(photoOf);
+ const pool=editLooks(); const pick=pool.length?pool[todayPick%pool.length]:null;
+ const circ=2*Math.PI*17, arc=circ*done/dailyGoal;
+ const month=new Date().toLocaleDateString(L('en-GB','tr-TR'),{month:'long',year:'numeric'});
+ const note=day.added>=dailyGoal?L('Today’s goal is done. See you tomorrow.','Bugünkü hedef tamam. Yarın görüşürüz.'):L('Add '+(dailyGoal-done)+' more today to keep your streak.','Bugün '+(dailyGoal-done)+' parça daha ekle, serin devam etsin.');
+ const cats=categoryOrder.map(category=>{
+  const list=kept.filter(entry=>entry.category===category); if(!list.length)return '';
+  const worn=list.filter(entry=>wearCount(entry)).length; const ph=list.find(photoOf);
+  return '<button class="h-cat cat-'+category.toLowerCase()+'" data-closet-category="'+category+'" aria-pressed="'+(closetCategory===category)+'"><span class="ph">'+(ph?'<img src="'+escapeHtml(photoOf(ph))+'" alt="" loading="lazy">':'')+'</span><b>'+categoryLabels[category]+'</b><small>'+list.length+' '+L('pieces','parça')+(worn?' · '+worn+' '+L('worn','giyildi'):'')+'</small></button>';
+ }).join('');
+ return '<section class="h-top"><img class="h-avatar" src="'+escapeHtml(avatar)+'" alt=""><div class="h-hello"><small>'+greeting()+'</small><strong>'+L('Your wardrobe is ready','Dolabın hazır')+'</strong></div></section>'+
+  '<div class="h-month"><h2>'+month.charAt(0).toLocaleUpperCase(L('en','tr'))+month.slice(1)+'</h2>'+editSwitch()+'</div><div class="h-week">'+weekStrip()+'</div>'+
+  '<section class="h-bento">'+
+   '<div class="h-streak"><small>'+L('Streak','Seri')+'</small><div class="h-big">'+streak+'<span>'+L(streak===1?'day':'days','gün')+'</span></div>'+
+   '<div class="h-goal"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#87c9eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+arc.toFixed(1)+' '+circ.toFixed(1)+'" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+done+'/'+dailyGoal+'</text></svg><span>'+note+'</span></div>'+
+   '<button class="h-pill" data-action="add">＋ '+L('Add a piece','Parça ekle')+'</button></div>'+
+   '<button class="h-tile t-butter" data-filter="active">'+(topPiece?'<img src="'+escapeHtml(photoOf(topPiece))+'" alt="">':'')+'<b>'+kept.length+'</b><span>'+L('pieces','parça')+'<em>'+L('in your wardrobe','dolabında')+'</em></span></button>'+
+   '<button class="h-tile t-wine" data-sort-start><b>'+unworn+'</b><span>'+L('never worn','hiç giyilmedi')+'<em>'+L('Sort','Ayıkla')+'</em></span><i class="h-arrow">→</i></button>'+
+  '</section>'+
+  (pick?'<section class="h-today"><img src="'+escapeHtml(pick.entry.photo||pick.entry.image)+'" alt=""><span class="h-tag">'+L('Today’s pick','Bugünün önerisi')+'</span><div class="h-copy"><h3>'+escapeHtml(pick.entry.title)+'</h3>'+(pick.entry.description?'<p>'+escapeHtml(pick.entry.description)+'</p>':'')+'<div class="h-btns"><button class="w" data-wore-look="'+pick.index+'">'+L('I wore this','Bunu giydim')+'</button><button class="g" data-next-pick>'+L('Show another','Başka göster')+'</button></div></div></section>':'')+
+  '<div class="h-head"><h2>'+L('Categories','Kategoriler')+'</h2>'+(closetCategory?'<button class="link-button" data-closet-category="">'+L('All','Tümü')+'</button>':'')+'</div><div class="h-cats">'+cats+'</div>';
+}
+function woreLook(index){
+ const entry=looks[index]; if(!entry)return;
+ const today=dayKey(0); let count=0;
+ for(const id of entry.ids){const piece=item(id); if(piece&&piece.lastWorn!==today){piece.wears=wearCount(piece)+1;piece.lastWorn=today;count++;}}
+ if(count)logActivity('worn');
+ if(save())notify(count?L(count+' pieces logged as worn today.',count+' parça bugün giyildi olarak kaydedildi.'):L('Already logged for today.','Bugün için zaten kaydedildi.'));
+ render();
 }
