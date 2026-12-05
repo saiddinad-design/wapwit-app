@@ -377,3 +377,28 @@ html:has(.wapwit-app),body.wapwit-app{background:#f2f3f5}
 .wk-day,.styling-tabs,.styling-controls .button:not(.primary){border-color:#e4e7ec!important}
 .h-cat,.mix-option{background:#fff;border-color:#e4e7ec}
 .mix-option .styling-piece img,.mix-option .styling-piece .placeholder{background:#f2f3f5}
+/* ===== Keşfet in the home v2 language ===== */
+.feed-intro{background:transparent;padding:0;margin-bottom:8px}
+.feed-heading h1{font-family:var(--app-heading)}
+.feed-heading>a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #e4e7ec;text-decoration:none;font-size:14px}
+.explore-battle{border-radius:26px;padding:12px;background:#fff;border:0;box-shadow:var(--soft)}
+.explore-battle-photos img{border-radius:18px}
+.explore-battle-photos span{background:var(--brand-blue);color:#fff;box-shadow:0 6px 14px rgb(0 36 156/.3)}
+.explore-link{border-radius:999px;height:46px;padding:0 22px;box-shadow:0 8px 18px rgb(0 36 156/.22)}
+.explore-section-head h2{font-family:var(--app-heading);letter-spacing:-.03em}
+.explore-section-head a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #e4e7ec;text-decoration:none;font-size:13px}
+.explore-film img{border-radius:20px;box-shadow:0 8px 20px rgb(11 22 71/.12)}
+.feed-collections button{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e4e7ec;grid-auto-flow:column;align-items:center;min-width:0}
+.feed-collections img{width:26px!important;height:26px!important;outline:0}
+.feed-collections [aria-pressed=true]{background:var(--brand-blue);color:#fff;border-color:var(--brand-blue)}
+.feed-post{border:0;border-radius:24px;box-shadow:var(--soft)}
+.post-image img{border-radius:0}
+.post-copy{padding:14px 16px 16px}
+.post-title,.post-copy h2,.post-copy h3{font-family:var(--app-heading)}
+/* ===== Hafta in the home v2 language ===== */
+.week-shortcuts .button{min-height:52px}
+.week-shortcuts .button:not(.primary){background:#fff}
+.week-list .week-row{border-radius:22px;padding:16px 18px;align-items:center}
+.week-row time{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand-blue)!important;font-weight:700;font-size:13px!important}
+.week-row h2{font-family:var(--app-heading)!important;font-weight:600!important;letter-spacing:-.02em!important;margin-top:8px!important}
+.feed-collections{scrollbar-width:none}.feed-collections::-webkit-scrollbar{display:none}
