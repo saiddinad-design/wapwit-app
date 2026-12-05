@@ -523,7 +523,7 @@ figcaption span{color:var(--muted);text-align:right}
 .footer-social svg .fill{fill:currentColor;stroke:none}
 @media(max-width:520px){.footer-bottom{grid-template-columns:1fr auto;row-gap:12px}.footer-copy{grid-column:1/-1;grid-row:2;justify-self:start;text-align:left}}
 /* WAPWIT Drop band */
-.drop-band{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--brand-blue);color:#fff;margin:clamp(24px,4vw,48px) 0;border-radius:24px;overflow:hidden}
+.drop-band{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--brand-blue);color:#fff;margin:clamp(24px,4vw,48px) 0;border-radius:8px;overflow:hidden}
 .drop-photo{display:block;min-height:320px}
 .drop-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .drop-copy{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -531,7 +531,7 @@ figcaption span{color:var(--muted);text-align:right}
 .drop-copy h2{font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0;color:#fff}
 .drop-copy p{margin:0;color:rgba(255,255,255,.9);max-width:32em}
 .drop-copy .drop-date{font-weight:700;color:#fff}
-.drop-button{align-self:flex-start;background:#fff;color:var(--brand-blue);border-color:#fff;border-radius:999px;margin-top:6px}
+.drop-button{align-self:flex-start;background:#fff;color:var(--brand-blue);border-color:#fff;margin-top:6px}
 .drop-button:hover{background:#e8edff}
 .drop-copy .drop-note{font-size:13px;color:rgba(255,255,255,.65)}
-@media(max-width:760px){.drop-band{grid-template-columns:1fr;border-radius:20px}.drop-photo{min-height:0;aspect-ratio:16/10}}
+@media(max-width:760px){.drop-band{grid-template-columns:1fr}.drop-photo{min-height:0;aspect-ratio:16/10}}
