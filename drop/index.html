@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAPWIT Drop 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a real Istanbul pop-up, walked through on a phone. Calm, physical, not a game.
+   IDEA: the visitor walks down a Karaköy warehouse aisle; each scroll stops at a brand stand.
+   PICTURE: full-bleed photos of the hall; the brand name sits on each stand's navy sign.
+   COLOUR and TYPE: WAPWIT navy #00249c, concrete grey, white cards; Jost for names, Figtree for text.
+   LAYOUT: fixed stage, scroll drives the walk; a white card holds the products and the code. */
+:root{--navy:#00249c;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f1117;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12)}
+.top img{height:16px;width:auto;display:block}
+.top .tag{font:700 13px/1 Jost,sans-serif;color:#fff;padding:6px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;white-space:nowrap}
+.top .where{margin-left:auto;font-size:14px;color:rgba(255,255,255,.8);white-space:nowrap}
+.top .list{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
+.bar{position:fixed;left:0;right:0;top:var(--toph,57px);height:3px;z-index:21;display:flex;gap:2px;padding:0 2px}
+.bar i{flex:1;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:#fff}
+@media(max-width:600px){.top .where{display:none}.top .list{margin-left:auto}}
+</style>
+<header class="top" id="top">
+  <a href="../studio/index.html" aria-label="WAPWIT ana sayfa"><img src="img/wapwit-wordmark.png" alt="WAPWIT"></a>
+  <span class="tag">Drop 01</span>
+  <span class="where" id="where">Giriş</span>
+  <button class="list" id="openList" type="button">Stantlar</button>
+</header>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<style>
+.stage{position:fixed;inset:0;overflow:hidden;background:#0f1117}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity}
+.frame{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;transform:translate(-50%,-50%);will-change:transform}
+.frame>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sign{position:absolute;display:grid;place-items:center;text-align:center;color:#fff;padding:0 2cqw}
+.sign strong{font:700 min(3.3cqw,8.4vw)/1 Jost,sans-serif;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.sign small{display:block;margin-top:.5cqw;font:500 min(1.05cqw,3.4vw)/1.2 Figtree,sans-serif;opacity:.82}
+.rail .sign{left:12.6%;right:12.6%;top:9.2%;height:15.2%}
+.vit .sign{left:13.8%;right:13.8%;top:6.2%;height:14.8%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,30,0) 45%,rgba(10,14,30,.55));pointer-events:none}
+.ph{position:absolute;overflow:hidden;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<div class="stage" id="stage" aria-hidden="true"></div>
+
+<style>
+.intro,.outro{position:fixed;z-index:10;left:max(16px,5vw);right:max(16px,5vw);bottom:max(28px,6vh);color:#fff;pointer-events:none;opacity:0;transition:opacity .25s}
+.intro h1{font:800 clamp(40px,7vw,84px)/1 Jost,sans-serif;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.intro p{margin:0 0 18px;font-size:clamp(16px,1.6vw,19px);max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.clock{display:inline-flex;gap:8px;pointer-events:auto}
+.clock div{background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 12px;min-width:66px;text-align:center}
+.clock b{display:block;font:700 26px/1 Jost,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.clock span{font-size:12px;color:var(--mute)}
+.hint{margin-top:18px;font-size:14px;opacity:.9;display:flex;align-items:center;gap:8px}
+.hint::before{content:"";width:18px;height:28px;border:2px solid #fff;border-radius:10px;box-sizing:border-box;background:radial-gradient(circle at 50% 30%,#fff 2px,transparent 3px)}
+.sample{display:inline-block;margin-bottom:12px;font-size:13px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px}
+</style>
+<section class="intro" id="intro">
+  <span class="sample">Taslak · markalar ve ürünler örnektir</span>
+  <h1>WAPWIT Drop 01</h1>
+  <p>10 İstanbul markası, tek bir depoda. 48 saat boyunca her stantta o hafta sonuna özel bir kod var. Alışveriş markanın kendi sitesinde.</p>
+  <div class="clock" id="clock" aria-live="polite"></div>
+  <div class="hint">Kaydır, içeri gir</div>
+</section>
+
+<style>
+.panel{position:fixed;z-index:12;right:max(16px,3vw);bottom:max(16px,3vh);width:min(390px,calc(100vw - 32px));background:var(--card);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.panel .meta b{color:var(--navy);font-weight:700}
+.panel h2{font:700 26px/1.1 Jost,sans-serif;margin:6px 0 4px}
+.panel .about{margin:0 0 12px;font-size:15px;color:var(--mute)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.prods figure{margin:0}
+.prods img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--bg);display:block}
+.prods figcaption{font-size:13px;line-height:1.3;margin-top:5px}
+.prods figcaption span{display:block;color:var(--mute);white-space:nowrap}
+.code{display:flex;gap:8px}
+.code button,.code a{flex:1;min-height:46px;border-radius:999px;font-weight:600;font-size:15px;display:grid;place-items:center;text-decoration:none;text-align:center;padding:0 10px}
+.code button{background:var(--bg);border:1.5px dashed var(--navy);color:var(--navy)}
+.code a{background:var(--navy);color:#fff;border:0}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+@media(max-width:600px){
+  .panel{left:12px;right:12px;width:auto;bottom:12px;padding:14px;border-radius:20px}
+  .panel h2{font-size:22px}.panel .about{display:none}
+  .prods img{border-radius:10px}
+}
+</style>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+
+<style>
+.wallcap{position:fixed;z-index:12;left:max(16px,5vw);bottom:max(24px,5vh);max-width:440px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none}
+.wallcap.on{opacity:1}
+.wallcap h2{font:700 24px/1.1 Jost,sans-serif;margin:0 0 6px}
+.wallcap p{margin:0;color:var(--mute);font-size:15px}
+.wallcap{bottom:calc(max(16px,3vh) + 64px)}
+@media(max-width:600px){.wallcap{left:12px;right:12px;bottom:12px}}
+.outro{bottom:auto;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+.outro.on{pointer-events:auto}
+.outro h2{font:800 clamp(32px,5vw,56px)/1.05 Jost,sans-serif;margin:0 0 10px;text-wrap:balance}
+.outro>p{margin:0 auto 18px;max-width:30em}
+.votes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto 14px}
+.votes button{background:rgba(255,255,255,.96);border:2px solid transparent;border-radius:14px;padding:10px 6px;min-height:52px;font:600 14px/1.2 Jost,sans-serif;color:var(--ink)}
+.votes button[aria-pressed=true]{border-color:#fff;background:var(--navy);color:#fff}
+.voted{min-height:24px;margin:0 0 14px;font-size:15px}
+.next{display:inline-block;background:#fff;color:var(--navy);border-radius:999px;padding:12px 20px;font:700 16px/1 Jost,sans-serif}
+@media(max-width:600px){.votes{grid-template-columns:repeat(2,minmax(0,1fr))}.votes button{min-height:46px}}
+.nav{position:fixed;z-index:13;left:max(16px,3vw);bottom:max(16px,3vh);display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.nav button:disabled{opacity:.4}
+@media(max-width:600px){.nav{display:none}}
+</style>
+<section class="wallcap" id="wallcap">
+  <h2>Sokaktan</h2>
+  <p>Bu duvar markaların değil, WAPWIT'in. İstanbul etkinliklerinde ve sokakta çektiğimiz kareler. Drop'u bir fuardan ayıran şey bu.</p>
+</section>
+<section class="outro" id="outro">
+  <h2>En iyi stant hangisi?</h2>
+  <p>Bir oy ver. Kazanan marka Drop 02'de girişteki ilk stanta geçer.</p>
+  <div class="votes" id="votes"></div>
+  <p class="voted" id="voted" aria-live="polite"></p>
+  <span class="next">Drop 02 · Şubat 2027</span>
+</section>
+<nav class="nav" aria-label="Stantlar arasında geç">
+  <button type="button" id="prev" aria-label="Önceki durak">←</button>
+  <button type="button" id="next" aria-label="Sonraki durak">→</button>
+</nav>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(8,10,18,.55);display:none;align-items:flex-end;justify-content:center}
+.dlg.open{display:flex}
+.sheet{background:#fff;width:min(560px,100%);max-height:84vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 24px}
+@media(min-width:700px){.dlg{align-items:center}.sheet{border-radius:24px}}
+.sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sheet h2{font:700 22px/1 Jost,sans-serif;margin:0}
+.sheet .x{border:0;background:var(--bg);width:44px;height:44px;border-radius:50%;font-size:18px}
+.sheet ol{list-style:none;margin:0;padding:0}
+.sheet li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:56px}
+.sheet li button span{font:600 13px/1 Jost;color:#fff;background:var(--navy);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sheet li button b{font-weight:600}
+.sheet li button em{margin-left:auto;font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="sheet">
+    <header><h2 id="dlgTitle">Drop 01 stantları</h2><button class="x" id="closeList" type="button" aria-label="Kapat">✕</button></header>
+    <ol id="standList"></ol>
+  </div>
+</div>
+
+<div id="track" aria-hidden="true"></div>
+
+<script>
+{
+const brands=[
+ {n:'Nare Atölye',c:'Giyim',w:'Moda',a:'Tek tek dikilen ipek ve yün parçalar.',bg:'rail',code:'NARE15',off:'%15',p:[['slip','Saten slip elbise','₺2.450'],['pleated-skirt','Pliseli etek','₺1.890'],['ivory-knit','Fitilli kazak','₺1.650']]},
+ {n:'Adım',c:'Ayakkabı',w:'Kadıköy',a:'Deri babet ve loafer, küçük seri üretim.',bg:'vit',code:'ADIM10',off:'%10',p:[['red-flats','Kırmızı babet','₺2.200'],['loafers','Kahve loafer','₺2.950'],['sneakers','Beyaz sneaker','₺2.400']]},
+ {n:'Kat',c:'Dış giyim',w:'Nişantaşı',a:'Kaban, bomber ve shearling.',bg:'rail',code:'KAT20',off:'%20',p:[['shearling','Shearling ceket','₺5.900'],['navy-coat','Lacivert kaban','₺4.750'],['olive-bomber','Haki bomber','₺2.850']]},
+ {n:'Tuz',c:'Çanta',w:'Karaköy',a:'Gündelik deri çantalar.',bg:'vit',code:'TUZ15',off:'%15',p:[['bag','Omuz çantası','₺3.100'],['flats','Siyah babet','₺1.950']]},
+ {n:'Örgü Ev',c:'Triko',w:'Cihangir',a:'Yerli yünle elde ve makinede örgü.',bg:'rail',code:'ORGU12',off:'%12',p:[['butter-knit','Sarı kazak','₺1.750'],['gray-knit','Gri kazak','₺1.650'],['ivory-knit','Ekru kazak','₺1.650']]},
+ {n:'Hafta Sonu',c:'Denim',w:'Moda',a:'Bol kesim denim ve iş gömleği.',bg:'rail',code:'HS15',off:'%15',p:[['jeans','Geniş paça jean','₺1.600'],['blue-overshirt','Denim gömlek','₺1.450'],['cargos','Kargo pantolon','₺1.500']]},
+ {n:'Lale Terzi',c:'Terzilik',w:'Şişli',a:'Oversize blazer ve kumaş pantolon.',bg:'rail',code:'LALE10',off:'%10',p:[['blazer','Siyah blazer','₺3.400'],['gray-blazer','Gri blazer','₺3.400'],['trousers','Kumaş pantolon','₺1.850']]},
+ {n:'Sabah Koşusu',c:'Spor',w:'Caddebostan',a:'Koşu ve günlük spor giyim.',bg:'rail',code:'KOSU15',off:'%15',p:[['joggers','Jogger','₺1.200'],['black-bomber','Siyah bomber','₺2.300'],['sneakers','Sneaker','₺2.400']]},
+ {n:'Eski Yeni',c:'Vintage',w:'Çukurcuma',a:'Seçilmiş vintage ceketler.',bg:'rail',code:'ESKI10',off:'%10',p:[['charcoal-jacket','Antrasit ceket','₺1.900'],['gray-blazer','Yün blazer','₺1.700'],['cargos','Kargo','₺950']]},
+ {n:'Gece',c:'Abiye',w:'Bebek',a:'Akşam için elbise ve aksesuar.',bg:'vit',code:'GECE15',off:'%15',p:[['slip','Bordo saten elbise','₺2.650'],['bag','Mini çanta','₺2.100'],['red-flats','Babet','₺2.200']]}
+];
+const gallery=['the-cube-pop-up','seen-together-event','women-everyday','suud-collection-open','harman','women-dinner','ohmsole-opening','the-cube-last-night','everyday','paulmark','suud-collection-event','navy-over-denim'];
+const scenes=[{k:'intro'},...brands.slice(0,5).map((b,i)=>({k:'stand',b,i})),{k:'wall'},...brands.slice(5).map((b,i)=>({k:'stand',b,i:i+5})),{k:'outro'}];
+const N=scenes.length, esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+/* scenes */
+stage.innerHTML=scenes.map((s,i)=>{
+  if(s.k==='intro')return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/hall.jpg" alt=""><div class="shade"></div></div></div>`;
+  if(s.k==='outro')return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/hall.jpg" alt="" loading="lazy"><div class="shade" style="background:rgba(0,26,110,.62)"></div></div></div>`;
+  if(s.k==='wall'){
+    const cols=[325,488,651,815,978,1142], rows=[320,492];
+    const ph=gallery.map((g,k)=>{const x=cols[k%6]+13,y=rows[Math.floor(k/6)]+13;return `<div class="ph" style="left:${x/16}%;top:${y/9.05}%;width:${95/16}%;height:${124/9.05}%"><img src="img/g/${g}.webp" alt="" loading="lazy"></div>`}).join('');
+    return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/wall.jpg" alt="" loading="lazy">${ph}</div></div>`;
+  }
+  return `<div class="scene ${s.b.bg}" data-i="${i}"><div class="frame"><img class="bg" src="img/${s.b.bg}.jpg" alt="" loading="lazy"><div class="sign"><div><strong>${esc(s.b.n)}</strong><small>${esc(s.b.c)} · ${esc(s.b.w)}</small></div></div></div></div>`;
+}).join('');
+const els=[...stage.children], frames=els.map(e=>e.firstElementChild);
+
+/* progress bar, list, votes */
+$('bar').innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
+const ticks=[...$('bar').querySelectorAll('b')];
+$('standList').innerHTML=scenes.map((s,i)=>s.k==='stand'?`<li><button type="button" data-go="${i}"><span>${s.i+1}</span><b>${esc(s.b.n)}</b><em>${esc(s.b.c)}</em></button></li>`:'').join('');
+$('votes').innerHTML=brands.map((b,i)=>`<button type="button" data-vote="${i}" aria-pressed="false">${esc(b.n)}</button>`).join('');
+
+/* layout */
+const SH=1.3; let vh=innerHeight, cur=-1;
+const track=$('track');
+function size(){vh=innerHeight;track.style.height=(N*SH*vh+vh*0.2)+'px';document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px');draw()}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+function panelHTML(s){
+  const b=s.b;
+  return `<div class="meta"><span><b>Stant ${s.i+1}</b> / 10 · ${esc(b.c)}</span><span>${esc(b.w)}</span></div>
+  <h2>${esc(b.n)}</h2><p class="about">${esc(b.a)}</p>
+  <div class="prods">${b.p.map(p=>`<figure><img src="img/p/${p[0]}.webp" alt="${esc(p[1])}"><figcaption>${esc(p[1])}<span>${esc(p[2])}</span></figcaption></figure>`).join('')}</div>
+  <div class="code"><button type="button" data-code="${esc(b.code)}">${esc(b.off)} kodu göster</button><a href="#" data-site>Markanın sitesi →</a></div>
+  <p class="note">Örnek stant. Satış markanın kendi sitesinde yapılır.</p>`;
+}
+
+function draw(){
+  const p=scrollY/(SH*vh);
+  for(let i=0;i<N;i++){
+    const u=p-i, el=els[i], f=frames[i];
+    let o=0,sc=1,tx=0;
+    if(i===0){o=u<0.8?1:clamp(1-(u-0.8)/0.4,0,1);sc=1+0.45*clamp(u,0,1.2)}
+    else{
+      if(u>-0.2&&u<0.2){o=(u+0.2)/0.4;sc=0.9+0.1*o}
+      else if(u>=0.2&&u<=0.8){o=1;sc=1+0.04*(u-0.2)/0.6}
+      else if(u>0.8&&u<1.2&&i<N-1){o=1-(u-0.8)/0.4;sc=1.04+0.25*(u-0.8)/0.4}
+      else if(u>0.8&&i===N-1){o=1;sc=1.04}
+    }
+    if(i>0&&o>0&&scenes[i].k!=='outro'){const fw=f.offsetWidth,ex=Math.max(0,(fw-innerWidth)/2)*(scenes[i].k==='wall'?1:0.55);tx=ex*(1-2*clamp((u-0.05)/0.9,0,1))}
+    if(reduce)sc=1;
+    el.style.opacity=o.toFixed(3);el.style.visibility=o>0.001?'visible':'hidden';
+    f.style.transform=`translate(calc(-50% + ${tx.toFixed(1)}px),-50%) scale(${sc.toFixed(4)})`;
+    ticks[i].style.width=(clamp(u+0.0001,0,1)*100)+'%';
+  }
+  const idx=clamp(Math.floor(p),0,N-1), s=scenes[idx], uu=p-idx;
+  const settled=uu>0.08&&uu<0.86;
+  $('intro').style.opacity=clamp(1-p/0.5,0,1);
+  $('intro').style.pointerEvents=p<0.4?'auto':'none';
+  $('wallcap').classList.toggle('on',s.k==='wall'&&settled);
+  const ou=p-(N-1);$('outro').classList.toggle('on',ou>-0.1);
+  $('outro').style.opacity=clamp((ou+0.2)/0.3,0,1);
+  document.querySelector('.nav').style.visibility=p<0.35?'hidden':'visible';
+  const pan=$('panel');
+  if(s.k==='stand'&&settled){if(cur!==idx){pan.innerHTML=panelHTML(s);cur=idx}pan.classList.add('on')}else{pan.classList.remove('on')}
+  $('where').textContent=s.k==='stand'?`Stant ${s.i+1} / 10`:s.k==='wall'?'Sokaktan':s.k==='outro'?'Çıkış':'Giriş';
+  $('prev').disabled=idx===0;$('next').disabled=idx===N-1;
+  cIdx=idx;
+}
+let cIdx=0, raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
+addEventListener('resize',size);
+function go(i){i=clamp(i,0,N-1);scrollTo({top:(i===0?0:(i+0.45))*SH*vh,behavior:reduce?'auto':'smooth'})}
+$('prev').onclick=()=>go(cIdx-1);$('next').onclick=()=>go(cIdx+1);
+addEventListener('keydown',e=>{if($('dlg').classList.contains('open')){if(e.key==='Escape')closeList();return}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cIdx+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cIdx-1)}});
+
+/* list dialog */
+const dlg=$('dlg');
+function closeList(){dlg.classList.remove('open');$('openList').focus()}
+$('openList').onclick=()=>{dlg.classList.add('open');$('closeList').focus()};
+$('closeList').onclick=closeList;
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeList();const b=e.target.closest('[data-go]');if(b){dlg.classList.remove('open');go(+b.dataset.go)}});
+
+/* panel actions */
+$('panel').addEventListener('click',e=>{
+  const c=e.target.closest('[data-code]');
+  if(c){const code=c.dataset.code;c.textContent=code+' · kopyala';
+    if(c.dataset.shown){navigator.clipboard?.writeText(code).then(()=>{c.textContent=code+' · kopyalandı'}).catch(()=>{})}
+    c.dataset.shown='1'}
+  if(e.target.closest('[data-site]')){e.preventDefault();e.target.closest('[data-site]').textContent='Örnek: marka linki buraya gelir'}
+});
+
+/* votes (this device only until live counting is connected) */
+let vote=null;try{vote=localStorage.getItem('wapwit-drop01-vote')}catch(e){}
+function showVote(){document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===vote)));
+  $('voted').textContent=vote!==null&&brands[vote]?`Oyun ${brands[vote].n} için. Canlı sonuçlar Drop günü açılır.`:''}
+$('votes').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;vote=b.dataset.vote;try{localStorage.setItem('wapwit-drop01-vote',vote)}catch(err){}showVote()});
+showVote();
+
+/* countdown: Fri 15 Jan 2027 12:00 → Sun 17 Jan 23:59 (Istanbul) */
+const start=new Date('2027-01-15T12:00:00+03:00'), end=new Date('2027-01-17T23:59:00+03:00');
+function tick(){const now=new Date(), clock=$('clock');
+  if(now>=end){clock.innerHTML='<div><b>Bitti</b><span>Drop 02 Şubat\'ta</span></div>';return}
+  const target=now<start?start:end, d=Math.max(0,target-now)/1000;
+  const parts=[[Math.floor(d/86400),'gün'],[Math.floor(d%86400/3600),'saat'],[Math.floor(d%3600/60),'dakika']];
+  clock.innerHTML=(now<start?'':'<div><b>Açık</b><span>kapanışa</span></div>')+parts.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+tick();setInterval(tick,30000);
+
+size();
+}
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ Object.assign(trText,{
  // Hero
  'Istanbul street style':'İstanbul sokak stili','A full closet and':'Dolabın dolu ama','nothing to wear?':'giyecek bir şey yok mu?',
  'See real outfits from Istanbul’s streets and rebuild them with your own clothes. Set aside what you never wear with one swipe.':'İstanbul sokaklarından gerçek kombinlere bak, aynısını kendi kıyafetlerinle kur. Giymediklerini tek kaydırmada ayır.',
- 'Start your wardrobe free':'Dolabını ücretsiz kur','See street style':'Sokak stiline bak','What are people wearing':'Türkiye’de insanlar','in Türkiye?':'ne giyiyor?',
+ 'Start your wardrobe free':'Dolabını ücretsiz kur','Virtual pop-up':'Sanal pop-up','10 Istanbul brands in one warehouse, for 48 hours. Every stand has a code that only works that weekend. You shop on the brand’s own site.':'10 İstanbul markası, tek bir depoda, 48 saat. Her standın sadece o hafta sonu geçen bir kodu var. Alışveriş markanın kendi sitesinde.','15–17 January 2027':'15–17 Ocak 2027','Enter the pop-up':'Pop-up’a gir','Draft: brands and products are samples.':'Taslak: markalar ve ürünler örnektir.','See street style':'Sokak stiline bak','What are people wearing':'Türkiye’de insanlar','in Türkiye?':'ne giyiyor?',
  'Women’s street style from Istanbul, local labels and outfit ideas for the clothes you already own.':'İstanbul’dan kadın sokak stili, yerel markalar ve zaten sahip olduğun kıyafetler için kombin fikirleri.',
  'Explore women’s looks':'Kadın kombinlerini keşfet','Suud Collection Open':'Suud Collection açılışı',
  // Event films
