@@ -1,0 +1,59 @@
+:root {
+  --brand-blue: #00249c;
+  --brand-blue-hover: #001c7d;
+  --brand-sky: #87c9eb;
+  --brand-tint: #edf3fd;
+  --ink: #050505;
+  --bg: #f7f8fb;
+  --paper: #ffffff;
+  --muted: #515864;
+  --line: #d9dee8;
+}
+
+.brand-strip {
+  background: var(--brand-blue);
+  color: var(--paper);
+}
+
+.brand-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 6px clamp(15px, 5vw, 80px);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.brand-strip a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+
+.brand-strip .brand-strip-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 15px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--brand-sky);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.brand-strip .brand-strip-action:hover,
+.brand-strip .brand-strip-action[aria-current="page"] {
+  background: var(--paper);
+  color: var(--brand-blue);
+}
+
+.brand-strip :focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
