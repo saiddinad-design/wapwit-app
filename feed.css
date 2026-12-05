@@ -370,3 +370,10 @@
 .outfit-board .styling-piece img{border-radius:14px}
 .canvas-actions .button{border-radius:999px}
 .wapwit-app #app .button{border-radius:999px}
+/* Background: neutral light grey with white cards (no cream) */
+.wapwit-app{--cream:#f2f3f5;background:#f2f3f5}
+html:has(.wapwit-app),body.wapwit-app{background:#f2f3f5}
+.wapwit-app .app-bar{background:rgb(255 255 255/.95)}
+.wk-day,.styling-tabs,.styling-controls .button:not(.primary){border-color:#e4e7ec!important}
+.h-cat,.mix-option{background:#fff;border-color:#e4e7ec}
+.mix-option .styling-piece img,.mix-option .styling-piece .placeholder{background:#f2f3f5}
