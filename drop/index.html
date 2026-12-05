@@ -2,22 +2,21 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>WAPWIT Drop 01</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a real Istanbul pop-up, walked through on a phone. Calm, physical, not a game.
-   IDEA: the visitor walks down a Karaköy warehouse aisle; each scroll stops at a brand stand.
-   PICTURE: full-bleed photos of the hall; the brand name sits on each stand's navy sign.
-   COLOUR and TYPE: WAPWIT navy #00249c, concrete grey, white cards; Jost for names, Figtree for text.
-   LAYOUT: fixed stage, scroll drives the walk; a white card holds the products and the code. */
-:root{--navy:#00249c;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5;--card:#fff}
+/* VOICE: a calm Istanbul pop-up you can walk around freely, like being there.
+   IDEA: a 3D warehouse; look anywhere by dragging, tap the floor to walk, tap a stand to step in.
+   PICTURE: the hall itself, walnut and white Japanese-shop stands on polished concrete, WAPWIT navy signs.
+   COLOUR and TYPE: navy #00249c, walnut #5a3a22, white, concrete grey; Jost names, Figtree text.
+   LAYOUT: full-screen scene, slim navy bar on top, one white card for the stand you are in. */
+:root{--navy:#00249c;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#0f1117;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#d8d6d2;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;touch-action:none}
 button{font:inherit;cursor:pointer}
-a{color:inherit}
 :focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,65 +24,56 @@ a{color:inherit}
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12)}
+#view{position:fixed;inset:0;display:block;width:100%;height:100%;cursor:grab}
+#view.drag{cursor:grabbing}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);background:var(--navy)}
 .top img{height:16px;width:auto;display:block}
 .top .tag{font:700 13px/1 Jost,sans-serif;color:#fff;padding:6px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;white-space:nowrap}
-.top .where{margin-left:auto;font-size:14px;color:rgba(255,255,255,.8);white-space:nowrap}
-.top .list{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
-.bar{position:fixed;left:0;right:0;top:var(--toph,57px);height:3px;z-index:21;display:flex;gap:2px;padding:0 2px}
-.bar i{flex:1;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
-.bar i b{display:block;height:100%;width:0;background:#fff}
+.top .where{margin-left:auto;font-size:14px;color:rgba(255,255,255,.85);white-space:nowrap}
+.top button{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
 @media(max-width:600px){.top .where{display:none}.top .list{margin-left:auto}}
+.help{position:fixed;z-index:11;left:50%;bottom:max(16px,3vh);transform:translateX(-50%);background:rgba(20,23,31,.72);color:#fff;font-size:14px;padding:8px 14px;border-radius:999px;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none;transition:opacity .3s}
 </style>
-<header class="top" id="top">
+<canvas id="view" aria-label="WAPWIT Drop 01 sanal pop-up alanı. Sürükleyerek etrafa bak, yere dokunarak yürü, bir standa dokunarak içine gir."></canvas>
+<header class="top">
   <a href="../studio/index.html" aria-label="WAPWIT ana sayfa"><img src="img/wapwit-wordmark.png" alt="WAPWIT"></a>
   <span class="tag">Drop 01</span>
   <span class="where" id="where">Giriş</span>
   <button class="list" id="openList" type="button">Stantlar</button>
 </header>
-<div class="bar" id="bar" aria-hidden="true"></div>
+<p class="help" id="help">Sürükle: etrafa bak · Yere dokun: yürü · Standa dokun: içeri gir</p>
 
 <style>
-.stage{position:fixed;inset:0;overflow:hidden;background:#0f1117}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity}
-.frame{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;transform:translate(-50%,-50%);will-change:transform}
-.frame>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sign{position:absolute;display:grid;place-items:center;text-align:center;color:#fff;padding:0 2cqw}
-.sign strong{font:700 min(3.3cqw,8.4vw)/1 Jost,sans-serif;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.15)}
-.sign small{display:block;margin-top:.5cqw;font:500 min(1.05cqw,3.4vw)/1.2 Figtree,sans-serif;opacity:.82}
-.rail .sign{left:12.6%;right:12.6%;top:9.2%;height:15.2%}
-.vit .sign{left:13.8%;right:13.8%;top:6.2%;height:14.8%}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,30,0) 45%,rgba(10,14,30,.55));pointer-events:none}
-.ph{position:absolute;overflow:hidden;background:#ddd}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-</style>
-<div class="stage" id="stage" aria-hidden="true"></div>
-
-<style>
-.intro,.outro{position:fixed;z-index:10;left:max(16px,5vw);right:max(16px,5vw);bottom:max(28px,6vh);color:#fff;pointer-events:none;opacity:0;transition:opacity .25s}
-.intro h1{font:800 clamp(40px,7vw,84px)/1 Jost,sans-serif;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.intro p{margin:0 0 18px;font-size:clamp(16px,1.6vw,19px);max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.45)}
-.clock{display:inline-flex;gap:8px;pointer-events:auto}
-.clock div{background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 12px;min-width:66px;text-align:center}
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,rgba(0,20,90,.35),rgba(0,20,90,.7));color:#fff;text-align:center;transition:opacity .4s}
+.intro.gone{opacity:0;pointer-events:none}
+.intro .in{max-width:640px}
+.intro .sample{display:inline-block;margin-bottom:12px;font-size:13px;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px}
+.intro h1{font:800 clamp(40px,8vw,84px)/1 Jost,sans-serif;margin:0 0 12px;text-wrap:balance}
+.intro p{margin:0 auto 18px;font-size:clamp(16px,2vw,19px);max-width:32em}
+.clock{display:inline-flex;gap:8px;margin-bottom:22px}
+.clock div{background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;min-width:68px}
 .clock b{display:block;font:700 26px/1 Jost,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
 .clock span{font-size:12px;color:var(--mute)}
-.hint{margin-top:18px;font-size:14px;opacity:.9;display:flex;align-items:center;gap:8px}
-.hint::before{content:"";width:18px;height:28px;border:2px solid #fff;border-radius:10px;box-sizing:border-box;background:radial-gradient(circle at 50% 30%,#fff 2px,transparent 3px)}
-.sample{display:inline-block;margin-bottom:12px;font-size:13px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px}
+.enter{display:block;margin:0 auto;border:0;background:#fff;color:var(--navy);font:700 18px/1 Jost,sans-serif;padding:16px 30px;border-radius:999px;min-height:52px}
+.loading{margin-top:12px;font-size:14px;opacity:.85;min-height:21px}
 </style>
 <section class="intro" id="intro">
-  <span class="sample">Taslak · markalar ve ürünler örnektir</span>
-  <h1>WAPWIT Drop 01</h1>
-  <p>10 İstanbul markası, tek bir depoda. 48 saat boyunca her stantta o hafta sonuna özel bir kod var. Alışveriş markanın kendi sitesinde.</p>
-  <div class="clock" id="clock" aria-live="polite"></div>
-  <div class="hint">Kaydır, içeri gir</div>
+  <div class="in">
+    <span class="sample">Taslak · markalar ve ürünler örnektir</span>
+    <h1>WAPWIT Drop 01</h1>
+    <p>10 İstanbul markası, tek bir depoda. 48 saat boyunca her stantta o hafta sonuna özel bir kod var. Alışveriş markanın kendi sitesinde.</p>
+    <div class="clock" id="clock" aria-live="polite"></div>
+    <button class="enter" id="enter" type="button">İçeri gir</button>
+    <p class="loading" id="loading">Mekân hazırlanıyor…</p>
+  </div>
 </section>
 
 <style>
-.panel{position:fixed;z-index:12;right:max(16px,3vw);bottom:max(16px,3vh);width:min(390px,calc(100vw - 32px));background:var(--card);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;pointer-events:none}
+.panel{position:fixed;z-index:12;right:max(16px,3vw);bottom:max(16px,3vh);width:min(390px,calc(100vw - 32px));background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.panel .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
-.panel .meta b{color:var(--navy);font-weight:700}
+.panel .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);font-size:16px}
+.panel .meta{font-size:13px;color:var(--mute);padding-right:44px}
+.panel .meta b{color:var(--navy)}
 .panel h2{font:700 26px/1.1 Jost,sans-serif;margin:6px 0 4px}
 .panel .about{margin:0 0 12px;font-size:15px;color:var(--mute)}
 .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -94,53 +84,11 @@ a{color:inherit}
 .code{display:flex;gap:8px}
 .code button,.code a{flex:1;min-height:46px;border-radius:999px;font-weight:600;font-size:15px;display:grid;place-items:center;text-decoration:none;text-align:center;padding:0 10px}
 .code button{background:var(--bg);border:1.5px dashed var(--navy);color:var(--navy)}
-.code a{background:var(--navy);color:#fff;border:0}
+.code a{background:var(--navy);color:#fff}
 .note{font-size:12px;color:var(--mute);margin:8px 0 0}
-@media(max-width:600px){
-  .panel{left:12px;right:12px;width:auto;bottom:12px;padding:14px;border-radius:20px}
-  .panel h2{font-size:22px}.panel .about{display:none}
-  .prods img{border-radius:10px}
-}
+@media(max-width:600px){.panel{left:12px;right:12px;width:auto;bottom:12px;padding:14px}.panel h2{font-size:22px}.panel .about{display:none}}
 </style>
 <aside class="panel" id="panel" aria-live="polite"></aside>
-
-<style>
-.wallcap{position:fixed;z-index:12;left:max(16px,5vw);bottom:max(24px,5vh);max-width:440px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none}
-.wallcap.on{opacity:1}
-.wallcap h2{font:700 24px/1.1 Jost,sans-serif;margin:0 0 6px}
-.wallcap p{margin:0;color:var(--mute);font-size:15px}
-.wallcap{bottom:calc(max(16px,3vh) + 64px)}
-@media(max-width:600px){.wallcap{left:12px;right:12px;bottom:12px}}
-.outro{bottom:auto;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
-.outro.on{pointer-events:auto}
-.outro h2{font:800 clamp(32px,5vw,56px)/1.05 Jost,sans-serif;margin:0 0 10px;text-wrap:balance}
-.outro>p{margin:0 auto 18px;max-width:30em}
-.votes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto 14px}
-.votes button{background:rgba(255,255,255,.96);border:2px solid transparent;border-radius:14px;padding:10px 6px;min-height:52px;font:600 14px/1.2 Jost,sans-serif;color:var(--ink)}
-.votes button[aria-pressed=true]{border-color:#fff;background:var(--navy);color:#fff}
-.voted{min-height:24px;margin:0 0 14px;font-size:15px}
-.next{display:inline-block;background:#fff;color:var(--navy);border-radius:999px;padding:12px 20px;font:700 16px/1 Jost,sans-serif}
-@media(max-width:600px){.votes{grid-template-columns:repeat(2,minmax(0,1fr))}.votes button{min-height:46px}}
-.nav{position:fixed;z-index:13;left:max(16px,3vw);bottom:max(16px,3vh);display:flex;gap:8px}
-.nav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.nav button:disabled{opacity:.4}
-@media(max-width:600px){.nav{display:none}}
-</style>
-<section class="wallcap" id="wallcap">
-  <h2>Sokaktan</h2>
-  <p>Bu duvar markaların değil, WAPWIT'in. İstanbul etkinliklerinde ve sokakta çektiğimiz kareler. Drop'u bir fuardan ayıran şey bu.</p>
-</section>
-<section class="outro" id="outro">
-  <h2>En iyi stant hangisi?</h2>
-  <p>Bir oy ver. Kazanan marka Drop 02'de girişteki ilk stanta geçer.</p>
-  <div class="votes" id="votes"></div>
-  <p class="voted" id="voted" aria-live="polite"></p>
-  <span class="next">Drop 02 · Şubat 2027</span>
-</section>
-<nav class="nav" aria-label="Stantlar arasında geç">
-  <button type="button" id="prev" aria-label="Önceki durak">←</button>
-  <button type="button" id="next" aria-label="Sonraki durak">→</button>
-</nav>
 
 <style>
 .dlg{position:fixed;inset:0;z-index:40;background:rgba(8,10,18,.55);display:none;align-items:flex-end;justify-content:center}
@@ -153,146 +101,235 @@ a{color:inherit}
 .sheet ol{list-style:none;margin:0;padding:0}
 .sheet li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:56px}
 .sheet li button span{font:600 13px/1 Jost;color:#fff;background:var(--navy);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
-.sheet li button b{font-weight:600}
 .sheet li button em{margin-left:auto;font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.votes button{background:var(--bg);border:2px solid transparent;border-radius:14px;padding:10px 6px;min-height:50px;font:600 15px/1.2 Jost,sans-serif}
+.votes button[aria-pressed=true]{background:var(--navy);color:#fff}
+.voted{min-height:22px;margin:12px 0 0;font-size:15px;color:var(--mute)}
 </style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
   <div class="sheet">
-    <header><h2 id="dlgTitle">Drop 01 stantları</h2><button class="x" id="closeList" type="button" aria-label="Kapat">✕</button></header>
+    <header><h2 id="dlgTitle">Drop 01 stantları</h2><button class="x" data-close type="button" aria-label="Kapat">✕</button></header>
     <ol id="standList"></ol>
+    <h2 style="margin:22px 0 4px">En iyi stant hangisi?</h2>
+    <p style="margin:0;color:var(--mute);font-size:15px">Kazanan marka Drop 02'de girişteki ilk stanta geçer. Koridorun sonundaki lacivert kutudan da oy verebilirsin.</p>
+    <div class="votes" id="votes"></div>
+    <p class="voted" id="voted" aria-live="polite"></p>
   </div>
 </div>
 
-<div id="track" aria-hidden="true"></div>
-
-<script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
 {
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brands=[
- {n:'Nare Atölye',c:'Giyim',w:'Moda',a:'Tek tek dikilen ipek ve yün parçalar.',bg:'rail',code:'NARE15',off:'%15',p:[['slip','Saten slip elbise','₺2.450'],['pleated-skirt','Pliseli etek','₺1.890'],['ivory-knit','Fitilli kazak','₺1.650']]},
- {n:'Adım',c:'Ayakkabı',w:'Kadıköy',a:'Deri babet ve loafer, küçük seri üretim.',bg:'vit',code:'ADIM10',off:'%10',p:[['red-flats','Kırmızı babet','₺2.200'],['loafers','Kahve loafer','₺2.950'],['sneakers','Beyaz sneaker','₺2.400']]},
- {n:'Kat',c:'Dış giyim',w:'Nişantaşı',a:'Kaban, bomber ve shearling.',bg:'rail',code:'KAT20',off:'%20',p:[['shearling','Shearling ceket','₺5.900'],['navy-coat','Lacivert kaban','₺4.750'],['olive-bomber','Haki bomber','₺2.850']]},
- {n:'Tuz',c:'Çanta',w:'Karaköy',a:'Gündelik deri çantalar.',bg:'vit',code:'TUZ15',off:'%15',p:[['bag','Omuz çantası','₺3.100'],['flats','Siyah babet','₺1.950']]},
- {n:'Örgü Ev',c:'Triko',w:'Cihangir',a:'Yerli yünle elde ve makinede örgü.',bg:'rail',code:'ORGU12',off:'%12',p:[['butter-knit','Sarı kazak','₺1.750'],['gray-knit','Gri kazak','₺1.650'],['ivory-knit','Ekru kazak','₺1.650']]},
- {n:'Hafta Sonu',c:'Denim',w:'Moda',a:'Bol kesim denim ve iş gömleği.',bg:'rail',code:'HS15',off:'%15',p:[['jeans','Geniş paça jean','₺1.600'],['blue-overshirt','Denim gömlek','₺1.450'],['cargos','Kargo pantolon','₺1.500']]},
- {n:'Lale Terzi',c:'Terzilik',w:'Şişli',a:'Oversize blazer ve kumaş pantolon.',bg:'rail',code:'LALE10',off:'%10',p:[['blazer','Siyah blazer','₺3.400'],['gray-blazer','Gri blazer','₺3.400'],['trousers','Kumaş pantolon','₺1.850']]},
- {n:'Sabah Koşusu',c:'Spor',w:'Caddebostan',a:'Koşu ve günlük spor giyim.',bg:'rail',code:'KOSU15',off:'%15',p:[['joggers','Jogger','₺1.200'],['black-bomber','Siyah bomber','₺2.300'],['sneakers','Sneaker','₺2.400']]},
- {n:'Eski Yeni',c:'Vintage',w:'Çukurcuma',a:'Seçilmiş vintage ceketler.',bg:'rail',code:'ESKI10',off:'%10',p:[['charcoal-jacket','Antrasit ceket','₺1.900'],['gray-blazer','Yün blazer','₺1.700'],['cargos','Kargo','₺950']]},
- {n:'Gece',c:'Abiye',w:'Bebek',a:'Akşam için elbise ve aksesuar.',bg:'vit',code:'GECE15',off:'%15',p:[['slip','Bordo saten elbise','₺2.650'],['bag','Mini çanta','₺2.100'],['red-flats','Babet','₺2.200']]}
+ {n:'Nare Atölye',c:'Giyim',w:'Moda',a:'Tek tek dikilen ipek ve yün parçalar.',rail:1,code:'NARE15',off:'%15',p:[['slip','Saten slip elbise','₺2.450'],['pleated-skirt','Pliseli etek','₺1.890'],['ivory-knit','Fitilli kazak','₺1.650']]},
+ {n:'Adım',c:'Ayakkabı',w:'Kadıköy',a:'Deri babet ve loafer, küçük seri üretim.',code:'ADIM10',off:'%10',p:[['red-flats','Kırmızı babet','₺2.200'],['loafers','Kahve loafer','₺2.950'],['sneakers','Beyaz sneaker','₺2.400']]},
+ {n:'Kat',c:'Dış giyim',w:'Nişantaşı',a:'Kaban, bomber ve shearling.',rail:1,code:'KAT20',off:'%20',p:[['shearling','Shearling ceket','₺5.900'],['navy-coat','Lacivert kaban','₺4.750'],['olive-bomber','Haki bomber','₺2.850']]},
+ {n:'Tuz',c:'Çanta',w:'Karaköy',a:'Gündelik deri çantalar.',code:'TUZ15',off:'%15',p:[['bag','Omuz çantası','₺3.100'],['flats','Siyah babet','₺1.950']]},
+ {n:'Örgü Ev',c:'Triko',w:'Cihangir',a:'Yerli yünle elde ve makinede örgü.',rail:1,code:'ORGU12',off:'%12',p:[['butter-knit','Sarı kazak','₺1.750'],['gray-knit','Gri kazak','₺1.650'],['ivory-knit','Ekru kazak','₺1.650']]},
+ {n:'Hafta Sonu',c:'Denim',w:'Moda',a:'Bol kesim denim ve iş gömleği.',rail:1,code:'HS15',off:'%15',p:[['jeans','Geniş paça jean','₺1.600'],['blue-overshirt','Denim gömlek','₺1.450'],['cargos','Kargo pantolon','₺1.500']]},
+ {n:'Lale Terzi',c:'Terzilik',w:'Şişli',a:'Oversize blazer ve kumaş pantolon.',rail:1,code:'LALE10',off:'%10',p:[['blazer','Siyah blazer','₺3.400'],['gray-blazer','Gri blazer','₺3.400'],['trousers','Kumaş pantolon','₺1.850']]},
+ {n:'Sabah Koşusu',c:'Spor',w:'Caddebostan',a:'Koşu ve günlük spor giyim.',rail:1,code:'KOSU15',off:'%15',p:[['joggers','Jogger','₺1.200'],['black-bomber','Siyah bomber','₺2.300'],['sneakers','Sneaker','₺2.400']]},
+ {n:'Eski Yeni',c:'Vintage',w:'Çukurcuma',a:'Seçilmiş vintage ceketler.',rail:1,code:'ESKI10',off:'%10',p:[['charcoal-jacket','Antrasit ceket','₺1.900'],['gray-blazer','Yün blazer','₺1.700'],['cargos','Kargo','₺950']]},
+ {n:'Gece',c:'Abiye',w:'Bebek',a:'Akşam için elbise ve aksesuar.',code:'GECE15',off:'%15',p:[['slip','Bordo saten elbise','₺2.650'],['bag','Mini çanta','₺2.100'],['red-flats','Babet','₺2.200']]}
 ];
 const gallery=['the-cube-pop-up','seen-together-event','women-everyday','suud-collection-open','harman','women-dinner','ohmsole-opening','the-cube-last-night','everyday','paulmark','suud-collection-event','navy-over-denim'];
-const scenes=[{k:'intro'},...brands.slice(0,5).map((b,i)=>({k:'stand',b,i})),{k:'wall'},...brands.slice(5).map((b,i)=>({k:'stand',b,i:i+5})),{k:'outro'}];
-const N=scenes.length, esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=id=>document.getElementById(id);
-const stage=$('stage');
 
-/* scenes */
-stage.innerHTML=scenes.map((s,i)=>{
-  if(s.k==='intro')return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/hall.jpg" alt=""><div class="shade"></div></div></div>`;
-  if(s.k==='outro')return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/hall.jpg" alt="" loading="lazy"><div class="shade" style="background:rgba(0,26,110,.62)"></div></div></div>`;
-  if(s.k==='wall'){
-    const cols=[325,488,651,815,978,1142], rows=[320,492];
-    const ph=gallery.map((g,k)=>{const x=cols[k%6]+13,y=rows[Math.floor(k/6)]+13;return `<div class="ph" style="left:${x/16}%;top:${y/9.05}%;width:${95/16}%;height:${124/9.05}%"><img src="img/g/${g}.webp" alt="" loading="lazy"></div>`}).join('');
-    return `<div class="scene" data-i="${i}"><div class="frame"><img class="bg" src="img/wall.jpg" alt="" loading="lazy">${ph}</div></div>`;
-  }
-  return `<div class="scene ${s.b.bg}" data-i="${i}"><div class="frame"><img class="bg" src="img/${s.b.bg}.jpg" alt="" loading="lazy"><div class="sign"><div><strong>${esc(s.b.n)}</strong><small>${esc(s.b.c)} · ${esc(s.b.w)}</small></div></div></div></div>`;
-}).join('');
-const els=[...stage.children], frames=els.map(e=>e.firstElementChild);
+/* ---------- renderer ---------- */
+const canvas=$('view'), small=innerWidth<700;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.6:2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=!small;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xdfe3e8);
+scene.fog=new THREE.Fog(0xdfe3e8,34,80);
+const camera=new THREE.PerspectiveCamera(72,1,0.05,200);
+camera.rotation.order='YXZ';
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
 
-/* progress bar, list, votes */
-$('bar').innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
-const ticks=[...$('bar').querySelectorAll('b')];
-$('standList').innerHTML=scenes.map((s,i)=>s.k==='stand'?`<li><button type="button" data-go="${i}"><span>${s.i+1}</span><b>${esc(s.b.n)}</b><em>${esc(s.b.c)}</em></button></li>`:'').join('');
-$('votes').innerHTML=brands.map((b,i)=>`<button type="button" data-vote="${i}" aria-pressed="false">${esc(b.n)}</button>`).join('');
+/* ---------- canvas textures ---------- */
+function ctex(w,h,draw,rx=1,ry=1,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=maxAniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const concrete=ctex(1024,1024,(g,w,h)=>{g.fillStyle='#a9aaa8';g.fillRect(0,0,w,h);
+  for(let i=0;i<9000;i++){const v=150+rnd()*45|0;g.fillStyle=`rgba(${v},${v},${v-2},${.05+rnd()*.08})`;const r=rnd()*18+2;g.beginPath();g.arc(rnd()*w,rnd()*h,r,0,7);g.fill()}
+  g.strokeStyle='rgba(70,70,70,.25)';g.lineWidth=2;g.strokeRect(1,1,w-2,h-2);
+  g.strokeStyle='rgba(60,60,60,.12)';g.lineWidth=1.2;g.beginPath();let x=rnd()*w,y=0;g.moveTo(x,y);while(y<h){x+=(rnd()-.5)*40;y+=30;g.lineTo(x,y)}g.stroke()},4,11);
+const brick=ctex(1024,1024,(g,w,h)=>{g.fillStyle='#dcd8d2';g.fillRect(0,0,w,h);const bw=128,bh=48;
+  for(let r=0;r<h/bh;r++)for(let c=-1;c<w/bw+1;c++){const x=c*bw+(r%2?bw/2:0),y=r*bh;const v=236+rnd()*14|0;g.fillStyle=`rgb(${v},${v-3},${v-8})`;g.fillRect(x+4,y+4,bw-8,bh-8);
+    if(rnd()<.03){g.fillStyle=`rgba(150,80,55,${.12+rnd()*.18})`;g.fillRect(x+4+rnd()*60,y+4,30+rnd()*60,bh-8)}}},5,2);
+const walnut=ctex(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#5b3a22');gr.addColorStop(.5,'#6a4429');gr.addColorStop(1,'#56361f');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<260;i++){g.strokeStyle=`rgba(${30+rnd()*30|0},${18+rnd()*15|0},8,${.15+rnd()*.25})`;g.lineWidth=rnd()*2.4+.4;g.beginPath();let y=rnd()*h;g.moveTo(0,y);for(let x=0;x<=w;x+=32){y+=(rnd()-.5)*5;g.lineTo(x,y)}g.stroke()}},1,1);
+function textTex(lines,{w=1024,h=170,bg='#00249c',fg='#fff',size=86,sub=34}={}){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+  g.font=`700 ${size}px Jost, Figtree, sans-serif`;g.fillText(lines[0],w/2,lines[1]?h*.42:h/2);if(lines[1]){g.globalAlpha=.8;g.font=`500 ${sub}px Figtree, sans-serif`;g.fillText(lines[1],w/2,h*.8)}})}
 
-/* layout */
-const SH=1.3; let vh=innerHeight, cur=-1;
-const track=$('track');
-function size(){vh=innerHeight;track.style.height=(N*SH*vh+vh*0.2)+'px';document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px');draw()}
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+/* ---------- materials ---------- */
+const M={
+ floor:new THREE.MeshStandardMaterial({map:concrete,roughness:.55,metalness:0}),
+ brick:new THREE.MeshStandardMaterial({map:brick,roughness:.95}),
+ white:new THREE.MeshStandardMaterial({color:0xf6f4f0,roughness:.9}),
+ lit:new THREE.MeshStandardMaterial({color:0xf8f3ea,roughness:.9,emissive:0xfff1dc,emissiveIntensity:.12}),
+ walnut:new THREE.MeshStandardMaterial({map:walnut,roughness:.6}),
+ steel:new THREE.MeshStandardMaterial({color:0x1b1d21,roughness:.5,metalness:.6}),
+ navy:new THREE.MeshStandardMaterial({color:0x00249c,roughness:.7}),
+ sky:new THREE.MeshBasicMaterial({color:0xf4f7fb}),
+ glow:new THREE.MeshBasicMaterial({color:0xfff2d6}),
+ ring:new THREE.MeshBasicMaterial({color:0x00249c,transparent:true,opacity:.55,depthWrite:false})
+};
+const box=(w,h,d,m,x,y,z,parent=scene,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o};
 
-function panelHTML(s){
-  const b=s.b;
-  return `<div class="meta"><span><b>Stant ${s.i+1}</b> / 10 · ${esc(b.c)}</span><span>${esc(b.w)}</span></div>
-  <h2>${esc(b.n)}</h2><p class="about">${esc(b.a)}</p>
-  <div class="prods">${b.p.map(p=>`<figure><img src="img/p/${p[0]}.webp" alt="${esc(p[1])}"><figcaption>${esc(p[1])}<span>${esc(p[2])}</span></figcaption></figure>`).join('')}</div>
-  <div class="code"><button type="button" data-code="${esc(b.code)}">${esc(b.off)} kodu göster</button><a href="#" data-site>Markanın sitesi →</a></div>
-  <p class="note">Örnek stant. Satış markanın kendi sitesinde yapılır.</p>`;
-}
+/* ---------- hall ---------- */
+const L=44, W=14.4, H=9, z0=2, zEnd=-42;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,L),M.floor);floor.rotation.x=-Math.PI/2;floor.position.set(0,0,(z0+zEnd)/2);floor.receiveShadow=true;floor.userData.floor=1;scene.add(floor);
+for(const s of[-1,1]){const wall=new THREE.Mesh(new THREE.PlaneGeometry(L,H),M.brick);wall.position.set(s*W/2,H/2,(z0+zEnd)/2);wall.rotation.y=-s*Math.PI/2;wall.receiveShadow=true;scene.add(wall);
+  for(let z=z0-4;z>zEnd;z-=6){box(.5,H,.5,M.steel,s*(W/2-.25),H/2,z);
+    const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,3.4),M.sky);win.position.set(s*(W/2-.02),6.6,z-3);win.rotation.y=-s*Math.PI/2;scene.add(win);
+    for(let k=0;k<3;k++)box(.04,3.4,.05,M.steel,s*(W/2-.04),6.6,z-3-1.2+k*1.2,scene,false);box(.04,.05,2.4,M.steel,s*(W/2-.04),6.6,z-3,scene,false)}}
+const end=new THREE.Mesh(new THREE.PlaneGeometry(W,H),M.brick);end.position.set(0,H/2,zEnd);end.receiveShadow=true;scene.add(end);
+const front=new THREE.Mesh(new THREE.PlaneGeometry(W,H),M.brick);front.position.set(0,H/2,z0);front.rotation.y=Math.PI;scene.add(front);
+const door=new THREE.Mesh(new THREE.PlaneGeometry(4,5),M.sky);door.position.set(0,2.5,z0-.02);door.rotation.y=Math.PI;scene.add(door);
+for(let k=-2;k<=2;k++)box(.06,5,.06,M.steel,k,2.5,z0-.05,scene,false);for(const y of[1.7,3.4,5])box(4,.06,.06,M.steel,0,y,z0-.05,scene,false);
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W,L),new THREE.MeshStandardMaterial({color:0x8d877d,roughness:1}));ceil.rotation.x=Math.PI/2;ceil.position.set(0,H,(z0+zEnd)/2);scene.add(ceil);
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(7,L-2),M.sky);sky.rotation.x=Math.PI/2;sky.position.set(0,H-.02,(z0+zEnd)/2);scene.add(sky);
+for(let z=z0-2;z>zEnd;z-=3){box(W,.22,.22,M.steel,0,H-.6,z,scene,false);box(.12,.12,1,M.steel,0,H-.3,z,scene,false)}
+for(const x of[-3.5,0,3.5])box(.12,.12,L,M.steel,x,H-.1,(z0+zEnd)/2,scene,false);
+const lampGeo=new THREE.ConeGeometry(.45,.4,24,1,true), bulbGeo=new THREE.SphereGeometry(.13,12,8);
+for(let z=-4;z>zEnd+2;z-=7.5)for(const x of[-2.2,2.2]){const g=new THREE.Group();g.position.set(x,6.2,z);scene.add(g);
+  const c=new THREE.Mesh(lampGeo,M.steel);g.add(c);const b=new THREE.Mesh(bulbGeo,M.glow);b.position.y=-.15;g.add(b);box(.02,H-6.4,.02,M.steel,0,(H-6.2)/2+.2,0,g,false)}
+const banner=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.1),new THREE.MeshBasicMaterial({map:textTex(['WAPWIT DROP 01','15–17 Ocak 2027 · 10 İstanbul markası'],{size:92,sub:30}),side:THREE.DoubleSide}));
+banner.position.set(0,5.2,-2.6);scene.add(banner);for(const x of[-3,3])box(.015,H-5.75,.015,M.steel,x,(H+5.75)/2,-2.6,scene,false);
 
-function draw(){
-  const p=scrollY/(SH*vh);
-  for(let i=0;i<N;i++){
-    const u=p-i, el=els[i], f=frames[i];
-    let o=0,sc=1,tx=0;
-    if(i===0){o=u<0.8?1:clamp(1-(u-0.8)/0.4,0,1);sc=1+0.45*clamp(u,0,1.2)}
-    else{
-      if(u>-0.2&&u<0.2){o=(u+0.2)/0.4;sc=0.9+0.1*o}
-      else if(u>=0.2&&u<=0.8){o=1;sc=1+0.04*(u-0.2)/0.6}
-      else if(u>0.8&&u<1.2&&i<N-1){o=1-(u-0.8)/0.4;sc=1.04+0.25*(u-0.8)/0.4}
-      else if(u>0.8&&i===N-1){o=1;sc=1.04}
-    }
-    if(i>0&&o>0&&scenes[i].k!=='outro'){const fw=f.offsetWidth,ex=Math.max(0,(fw-innerWidth)/2)*(scenes[i].k==='wall'?1:0.55);tx=ex*(1-2*clamp((u-0.05)/0.9,0,1))}
-    if(reduce)sc=1;
-    el.style.opacity=o.toFixed(3);el.style.visibility=o>0.001?'visible':'hidden';
-    f.style.transform=`translate(calc(-50% + ${tx.toFixed(1)}px),-50%) scale(${sc.toFixed(4)})`;
-    ticks[i].style.width=(clamp(u+0.0001,0,1)*100)+'%';
-  }
-  const idx=clamp(Math.floor(p),0,N-1), s=scenes[idx], uu=p-idx;
-  const settled=uu>0.08&&uu<0.86;
-  $('intro').style.opacity=clamp(1-p/0.5,0,1);
-  $('intro').style.pointerEvents=p<0.4?'auto':'none';
-  $('wallcap').classList.toggle('on',s.k==='wall'&&settled);
-  const ou=p-(N-1);$('outro').classList.toggle('on',ou>-0.1);
-  $('outro').style.opacity=clamp((ou+0.2)/0.3,0,1);
-  document.querySelector('.nav').style.visibility=p<0.35?'hidden':'visible';
-  const pan=$('panel');
-  if(s.k==='stand'&&settled){if(cur!==idx){pan.innerHTML=panelHTML(s);cur=idx}pan.classList.add('on')}else{pan.classList.remove('on')}
-  $('where').textContent=s.k==='stand'?`Stant ${s.i+1} / 10`:s.k==='wall'?'Sokaktan':s.k==='outro'?'Çıkış':'Giriş';
-  $('prev').disabled=idx===0;$('next').disabled=idx===N-1;
-  cIdx=idx;
-}
-let cIdx=0, raf=0;
-addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
-addEventListener('resize',size);
-function go(i){i=clamp(i,0,N-1);scrollTo({top:(i===0?0:(i+0.45))*SH*vh,behavior:reduce?'auto':'smooth'})}
-$('prev').onclick=()=>go(cIdx-1);$('next').onclick=()=>go(cIdx+1);
-addEventListener('keydown',e=>{if($('dlg').classList.contains('open')){if(e.key==='Escape')closeList();return}
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cIdx+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cIdx-1)}});
+/* ---------- lights ---------- */
+scene.add(new THREE.HemisphereLight(0xfafcff,0x9a958c,1.15));
+const sun=new THREE.DirectionalLight(0xfff8ee,1.5);sun.position.set(6,20,-8);sun.target.position.set(0,0,-20);scene.add(sun,sun.target);
+sun.castShadow=!small;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:12,top:26,bottom:-26,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+scene.add(new THREE.AmbientLight(0xffffff,.25));
 
-/* list dialog */
-const dlg=$('dlg');
-function closeList(){dlg.classList.remove('open');$('openList').focus()}
-$('openList').onclick=()=>{dlg.classList.add('open');$('closeList').focus()};
-$('closeList').onclick=closeList;
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeList();const b=e.target.closest('[data-go]');if(b){dlg.classList.remove('open');go(+b.dataset.go)}});
-
-/* panel actions */
-$('panel').addEventListener('click',e=>{
-  const c=e.target.closest('[data-code]');
-  if(c){const code=c.dataset.code;c.textContent=code+' · kopyala';
-    if(c.dataset.shown){navigator.clipboard?.writeText(code).then(()=>{c.textContent=code+' · kopyalandı'}).catch(()=>{})}
-    c.dataset.shown='1'}
-  if(e.target.closest('[data-site]')){e.preventDefault();e.target.closest('[data-site]').textContent='Örnek: marka linki buraya gelir'}
+/* ---------- booths ---------- */
+const loader=new THREE.TextureLoader();
+const tex=src=>{const t=loader.load(src,()=>{need=true});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t};
+const prodTex={};const pt=k=>prodTex[k]||(prodTex[k]=tex(`img/p/${k}.webp`));
+const BW=4.4, BD=3.2, BH=3, gapZ=6.4, booths=[], pickables=[floor];
+brands.forEach((b,i)=>{
+  const side=i<5?-1:1, k=i%5, zc=-6.2-k*gapZ;
+  const g=new THREE.Group();g.position.set(side*(3.4+BD/2),0,zc);if(side>0)g.rotation.y=Math.PI;scene.add(g);
+  /* local: opening faces +x (aisle), back wall at -BD/2 */
+  box(BD,.12,BW,M.walnut,0,.06,0,g);
+  box(.1,BH,BW,M.lit,-BD/2,BH/2,0,g);
+  for(const s of[-1,1]){box(BD,BH,.08,M.white,0,BH/2,s*BW/2,g);box(.12,BH+.25,.12,M.walnut,BD/2,(BH+.25)/2,s*BW/2,g)}
+  box(.14,.14,BW+.12,M.walnut,BD/2,BH+.2,0,g);
+  const signMat=new THREE.MeshStandardMaterial({map:textTex([b.n,`${b.c} · ${b.w}`]),roughness:.7,emissive:0xffffff,emissiveIntensity:.08});
+  signMat.emissiveMap=signMat.map;
+  const sign=box(.12,.72,BW,[signMat,M.navy,M.navy,M.navy,M.navy,M.navy],BD/2+.02,BH+.65,0,g);sign.material[0].map.rotation=0;
+  box(.06,.06,BW-.6,M.steel,BD/2-.25,BH-.05,0,g,false);
+  for(let j=-1;j<=1;j++){const sp=box(.12,.1,.12,M.steel,BD/2-.25,BH-.14,j*1.4,g,false)}
+  b.p.forEach((p,j)=>{const n=b.p.length,zz=(j-(n-1)/2)*1.35;
+    box(.04,1.06,1.06,M.walnut,-BD/2+.07,1.75,zz,g);
+    const im=new THREE.Mesh(new THREE.PlaneGeometry(.96,.96),new THREE.MeshStandardMaterial({map:pt(p[0]),roughness:.8}));im.position.set(-BD/2+.1,1.75,zz);im.rotation.y=Math.PI/2;g.add(im)});
+  if(b.rail){box(.05,1.6,.05,M.steel,-.3,.92,1.1,g);box(.05,1.6,.05,M.steel,-.3,.92,-1.1,g);box(.04,.04,2.25,M.steel,-.3,1.7,0,g);
+    for(let h=-3;h<=3;h++){box(.02,.02,.42,M.walnut,-.3,1.58,h*.3,g,false)}}
+  else{box(.8,1,.8,M.walnut,-.4,.62,1.1,g);box(.8,1,.8,M.walnut,-.4,.62,-1.1,g);
+    const glass=new THREE.MeshStandardMaterial({color:0xddeeff,transparent:true,opacity:.18,roughness:.1});box(.78,.4,.78,glass,-.4,1.32,1.1,g,false);box(.78,.4,.78,glass,-.4,1.32,-1.1,g,false)}
+  box(1.6,.42,.42,M.walnut,.4,.33,-1.6,g);
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(BD,BH+1,BW),new THREE.MeshBasicMaterial({visible:false}));hit.position.set(0,(BH+1)/2,0);hit.userData.booth=i;g.add(hit);pickables.push(hit);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.32,.42,40),M.ring);ring.rotation.x=-Math.PI/2;ring.position.set(side*2,.02,zc);scene.add(ring);
+  booths.push({b,i,side,zc,stand:new THREE.Vector3(side*1.9,0,zc),yaw:side<0?Math.PI/2:-Math.PI/2});
 });
+/* partitions between booths so the rows read as one building */
+for(const side of[-1,1])for(let k=0;k<4;k++)box(BD,BH,gapZ-BW,M.white,side*(3.4+BD/2),BH/2,-6.2-k*gapZ-gapZ/2);
 
-/* votes (this device only until live counting is connected) */
+/* ---------- gallery wall + vote kiosk ---------- */
+const cols=6,fw=1.15,fh=1.5;
+gallery.forEach((gname,k)=>{const c=k%cols,r=Math.floor(k/cols),x=(c-(cols-1)/2)*1.6,y=r?2.05:3.85;
+  box(fw,fh,.05,M.steel,x,y,zEnd+.04,scene,false);box(fw-.1,fh-.1,.02,M.white,x,y,zEnd+.08,scene,false);
+  const im=new THREE.Mesh(new THREE.PlaneGeometry(fw-.3,fh-.3),new THREE.MeshStandardMaterial({map:tex(`img/g/${gname}.webp`),roughness:.85}));im.position.set(x,y,zEnd+.1);scene.add(im)});
+const capt=new THREE.Mesh(new THREE.PlaneGeometry(4.6,.5),new THREE.MeshBasicMaterial({map:textTex(['Sokaktan · WAPWIT arşivi'],{bg:'#dcd8d2',fg:'#14171f',size:70,h:120}),transparent:false}));capt.position.set(0,5.2,zEnd+.06);scene.add(capt);
+box(4.2,.42,.5,M.walnut,0,.25,zEnd+2.4);
+const kiosk=new THREE.Group();kiosk.position.set(3.2,0,zEnd+3.2);kiosk.rotation.y=-.5;scene.add(kiosk);
+box(.9,1.4,.45,M.navy,0,.7,0,kiosk);
+const kt=new THREE.Mesh(new THREE.PlaneGeometry(.8,.5),new THREE.MeshBasicMaterial({map:textTex(['Oy ver','En iyi stant?'],{w:512,h:320,size:96,sub:44})}));kt.position.set(0,1.1,.231);kiosk.add(kt);
+const kh=new THREE.Mesh(new THREE.BoxGeometry(1,1.6,.6),new THREE.MeshBasicMaterial({visible:false}));kh.position.y=.8;kh.userData.kiosk=1;kiosk.add(kh);pickables.push(kh);
+
+/* ---------- movement ---------- */
+const pos=new THREE.Vector3(0,0,.5), target=pos.clone();
+let yaw=0,pitch=-.04,tYaw=null,need=true,active=-1;
+const EYE=1.62, clampPos=v=>{v.x=THREE.MathUtils.clamp(v.x,-3.1,3.1);v.z=THREE.MathUtils.clamp(v.z,zEnd+1.6,1.2);return v};
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?80:68;camera.updateProjectionMatrix();need=true}
+addEventListener('resize',size);size();
+
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+let down=null;
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw,pitch,moved:false,id:e.pointerId};canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')});
+canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>6)down.moved=true;
+  if(down.moved){const s=e.pointerType==='touch'?.006:.0045;yaw=down.yaw+dx*s;pitch=THREE.MathUtils.clamp(down.pitch+dy*s,-1.15,1.15);tYaw=null;need=true;hideHelp()}});
+canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(!down)return;const wasClick=!down.moved;down=null;if(wasClick)pick(e.clientX,e.clientY)});
+canvas.addEventListener('pointercancel',()=>{down=null;canvas.classList.remove('drag')});
+canvas.addEventListener('wheel',e=>{e.preventDefault();step(-Math.sign(e.deltaY)*1.2,0)},{passive:false});
+function pick(x,y){ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const hit=ray.intersectObjects(pickables,false)[0];if(!hit)return;hideHelp();
+  const u=hit.object.userData;
+  if(u.booth!==undefined)goBooth(u.booth);
+  else if(u.kiosk)openDlg(true);
+  else if(u.floor){target.copy(clampPos(new THREE.Vector3(hit.point.x,0,hit.point.z)));tYaw=null;setActive(-1)}}
+function goBooth(i){const bt=booths[i];target.copy(bt.stand);tYaw=bt.yaw;setActive(i)}
+function step(fwd,strafe){const d=new THREE.Vector3(-Math.sin(yaw)*fwd+Math.cos(yaw)*strafe,0,-Math.cos(yaw)*fwd-Math.sin(yaw)*strafe);target.copy(clampPos(target.clone().add(d)));setActive(-1)}
+const keys={};addEventListener('keydown',e=>{if($('dlg').classList.contains('open')){if(e.key==='Escape')closeDlg();return}keys[e.key.toLowerCase()]=1;if(e.key==='Escape')setActive(-1)});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
+
+/* ---------- panel ---------- */
+const pan=$('panel');
+function setActive(i){if(i===active)return;active=i;
+  if(i<0){pan.classList.remove('on');return}
+  const b=brands[i];
+  pan.innerHTML=`<button class="x" type="button" data-x aria-label="Kartı kapat">✕</button><div class="meta"><b>Stant ${i+1}</b> / 10 · ${esc(b.c)} · ${esc(b.w)}</div><h2>${esc(b.n)}</h2><p class="about">${esc(b.a)}</p>
+  <div class="prods">${b.p.map(p=>`<figure><img src="img/p/${p[0]}.webp" alt="${esc(p[1])}"><figcaption>${esc(p[1])}<span>${esc(p[2])}</span></figcaption></figure>`).join('')}</div>
+  <div class="code"><button type="button" data-code="${esc(b.code)}">${esc(b.off)} kodu göster</button><a href="#" data-site>Markanın sitesi →</a></div><p class="note">Örnek stant. Satış markanın kendi sitesinde yapılır.</p>`;
+  pan.classList.add('on')}
+pan.addEventListener('click',e=>{if(e.target.closest('[data-x]')){setActive(-1);return}
+  const c=e.target.closest('[data-code]');if(c){const code=c.dataset.code;if(c.dataset.shown){navigator.clipboard?.writeText(code).then(()=>{c.textContent=code+' · kopyalandı'}).catch(()=>{})}else c.textContent=code+' · kopyala';c.dataset.shown='1'}
+  const s=e.target.closest('[data-site]');if(s){e.preventDefault();s.textContent='Örnek: marka linki buraya gelir'}});
+
+/* ---------- list + votes ---------- */
+const dlg=$('dlg');
+$('standList').innerHTML=brands.map((b,i)=>`<li><button type="button" data-go="${i}"><span>${i+1}</span><b>${esc(b.n)}</b><em>${esc(b.c)}</em></button></li>`).join('');
+$('votes').innerHTML=brands.map((b,i)=>`<button type="button" data-vote="${i}" aria-pressed="false">${esc(b.n)}</button>`).join('');
+function openDlg(toVotes){dlg.classList.add('open');dlg.querySelector('[data-close]').focus();if(toVotes)$('votes').scrollIntoView({block:'center'})}
+function closeDlg(){dlg.classList.remove('open');$('openList').focus()}
+$('openList').onclick=()=>openDlg(false);
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))closeDlg();const g=e.target.closest('[data-go]');if(g){closeDlg();goBooth(+g.dataset.go)}
+  const v=e.target.closest('[data-vote]');if(v){vote=v.dataset.vote;try{localStorage.setItem('wapwit-drop01-vote',vote)}catch(err){}showVote()}});
 let vote=null;try{vote=localStorage.getItem('wapwit-drop01-vote')}catch(e){}
-function showVote(){document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===vote)));
-  $('voted').textContent=vote!==null&&brands[vote]?`Oyun ${brands[vote].n} için. Canlı sonuçlar Drop günü açılır.`:''}
-$('votes').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;vote=b.dataset.vote;try{localStorage.setItem('wapwit-drop01-vote',vote)}catch(err){}showVote()});
+function showVote(){document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===vote)));$('voted').textContent=vote!==null&&brands[vote]?`Oyun ${brands[vote].n} için. Canlı sonuçlar Drop günü açılır.`:''}
 showVote();
 
-/* countdown: Fri 15 Jan 2027 12:00 → Sun 17 Jan 23:59 (Istanbul) */
-const start=new Date('2027-01-15T12:00:00+03:00'), end=new Date('2027-01-17T23:59:00+03:00');
-function tick(){const now=new Date(), clock=$('clock');
-  if(now>=end){clock.innerHTML='<div><b>Bitti</b><span>Drop 02 Şubat\'ta</span></div>';return}
-  const target=now<start?start:end, d=Math.max(0,target-now)/1000;
-  const parts=[[Math.floor(d/86400),'gün'],[Math.floor(d%86400/3600),'saat'],[Math.floor(d%3600/60),'dakika']];
-  clock.innerHTML=(now<start?'':'<div><b>Açık</b><span>kapanışa</span></div>')+parts.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+/* ---------- intro, help, countdown ---------- */
+let helpT=0;function hideHelp(){if(helpT)return;helpT=setTimeout(()=>{$('help').style.opacity=0},1200)}
+$('enter').onclick=()=>{$('intro').classList.add('gone');canvas.focus?.()};
+const start=new Date('2027-01-15T12:00:00+03:00'), endD=new Date('2027-01-17T23:59:00+03:00');
+function tick(){const now=new Date(),c=$('clock');if(now>=endD){c.innerHTML='<div><b>Bitti</b><span>Drop 02 Şubat\'ta</span></div>';return}
+  const t=now<start?start:endD,d=Math.max(0,t-now)/1000;
+  c.innerHTML=(now<start?'':'<div><b>Açık</b><span>kapanışa</span></div>')+[[Math.floor(d/86400),'gün'],[Math.floor(d%86400/3600),'saat'],[Math.floor(d%3600/60),'dakika']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
 tick();setInterval(tick,30000);
+THREE.DefaultLoadingManager.onLoad=()=>{$('loading').textContent='';need=true};
+THREE.DefaultLoadingManager.onProgress=(u,a,b)=>{$('loading').textContent=`Mekân hazırlanıyor… ${Math.round(a/b*100)}%`};
 
-size();
+/* ---------- loop ---------- */
+const clock=new THREE.Clock(), where=$('where');
+function zoneName(){if(active>=0)return `Stant ${active+1} / 10`;if(pos.z<zEnd+6)return 'Sokaktan duvarı';if(pos.z>-3)return 'Giriş';let best=-1,bd=9;booths.forEach((bt,i)=>{const d=Math.abs(bt.zc-pos.z);if(d<bd){bd=d;best=i}});return best>=0&&bd<2.5?`${brands[best].n} önü`:'Koridor'}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
+  const kf=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0), ks=(keys['d']?1:0)-(keys['a']?1:0), kr=(keys['arrowleft']?1:0)-(keys['arrowright']?1:0);
+  if(kf||ks){step(kf*dt*4,ks*dt*4)}if(kr){yaw+=kr*dt*1.8;tYaw=null;need=true}
+  const before=pos.clone();pos.lerp(target,1-Math.exp(-dt*3.2));
+  if(tYaw!==null){let d=((tYaw-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;yaw+=d*(1-Math.exp(-dt*3.5));pitch+= (-.08-pitch)*(1-Math.exp(-dt*3));if(Math.abs(d)<.002)tYaw=null;need=true}
+  if(before.distanceToSquared(pos)>1e-7)need=true;
+  if(!need)return;need=false;
+  camera.position.set(pos.x,EYE+Math.sin(pos.z*2.2)*.008,pos.z);camera.rotation.set(pitch,yaw,0);
+  renderer.render(scene,camera);const z=zoneName();if(where.textContent!==z)where.textContent=z}
+loop();
 }
 </script>
 </body>
