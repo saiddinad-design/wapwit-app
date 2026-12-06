@@ -149,3 +149,45 @@
 .dress-scroll::before,.dress-scroll::after{content:"";flex:0 0 calc(50% - var(--iw)/2 - 10px)}
 .dress-item{flex:0 0 var(--iw)!important}
 .dress{grid-template-columns:minmax(0,1fr)}.dress-row,.dress-scroll{min-width:0;width:100%}
+/* Explore */
+.x-explore{max-width:960px;margin:0 auto}
+.x-ex-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}
+.x-ex-head h1{margin:0;font-size:clamp(32px,7vw,44px);line-height:1}
+.x-ex-pill{border:1px solid #e4e7ec;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;color:var(--brand-blue);text-decoration:none;white-space:nowrap}
+.x-battle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid #e4e7ec;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.x-battle-pics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 0 10px 10px}
+.x-battle-pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+.x-battle-pics span{position:absolute;left:calc(50% + 3px);top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--brand-blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;border:3px solid #fff}
+.x-battle-copy{display:grid;align-content:center;gap:6px;padding:18px 22px}
+.x-battle-copy small{color:var(--muted);font-size:13px}
+.x-battle-copy h2{margin:0;font-size:clamp(22px,3.4vw,30px);line-height:1.1}
+.x-battle-copy span{font-weight:700;color:var(--brand-blue)}
+@media(max-width:640px){.x-battle{grid-template-columns:1fr}.x-battle-pics{padding:10px 10px 0}.x-battle-copy{padding:14px 16px 18px;text-align:center;justify-items:center}}
+.x-ex-sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px}
+.x-ex-sec h2{margin:0;font-size:22px}
+.x-ex-sec a{font-size:14px;font-weight:700;color:var(--brand-blue);text-decoration:none;white-space:nowrap}
+.x-ex-note{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+.x-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.x-films a{display:grid;gap:3px;text-decoration:none;color:var(--ink)}
+.x-films img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+.x-films strong{font-size:13px;line-height:1.25;margin-top:4px}
+.x-films small{font-size:12px;color:var(--muted)}
+.x-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#fff;border:1px solid #e4e7ec;border-radius:999px;margin-bottom:14px}
+.x-seg button{border:0;background:none;border-radius:999px;min-height:42px;font-weight:700;font-size:14px;color:var(--muted);padding:0 4px;white-space:nowrap}
+.x-seg button[aria-pressed=true]{background:var(--brand-blue);color:#fff}
+@media(max-width:380px){.x-seg button{font-size:12.5px}}
+.x-looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.x-looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.x-look{background:#fff;border:1px solid #e4e7ec;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.x-look-pic{position:relative;aspect-ratio:3/4;background:#ece9e4}
+.x-look-open{position:absolute;inset:0;border:0;padding:0;background:none;width:100%;height:100%;display:block}
+.x-look-open img{width:100%;height:100%;object-fit:cover;display:block}
+.x-look-open .outfit-formula{height:100%;margin:0;border-radius:0}
+.x-look-tag{position:absolute;left:8px;top:8px;background:rgb(255 255 255/.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none}
+.x-look-save{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.92);display:grid;place-items:center;color:var(--brand-blue)}
+.x-look-save svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.x-look-save[aria-pressed=true]{background:var(--brand-blue);color:#fff}.x-look-save[aria-pressed=true] svg{fill:currentColor}
+.x-look-copy{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.x-look-copy h3{margin:0;font-size:16px;line-height:1.2}
+.x-look-copy p{margin:0;font-size:13px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.x-look-copy .button{min-height:42px;border-radius:999px;font-size:14px;margin-top:4px;width:100%}
