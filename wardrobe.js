@@ -5,7 +5,7 @@ const categoryOrder=['Top','Bottom','Outerwear','Dress','Shoes','Accessory'];
 let sortQueue=[], sortIndex=0, sortTally={keep:0,go:0};
 
 const hasPhoto=entry=>Boolean(entry.image||sampleGarmentPhotos[entry.id]);
-const wardrobeItems=()=>state.items.filter(entry=>inEdit(entry)&&hasPhoto(entry));
+const wardrobeItems=()=>{const all=state.items.filter(entry=>inEdit(entry)&&hasPhoto(entry));const own=all.filter(entry=>!menIds.has(entry.id)&&!womenIds.has(entry.id));return state.setupDone&&own.length?own:all;};
 const keptItems=()=>wardrobeItems().filter(entry=>!entry.sell);
 const letGoItems=()=>wardrobeItems().filter(entry=>entry.sell);
 const wearCount=entry=>entry.wears||0;

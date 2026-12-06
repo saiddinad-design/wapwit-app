@@ -201,6 +201,7 @@ function render(){
  updateAppNavigation();
  if(page==='street')page='feed';
  if(page==='feed'){renderFeed();return;}
+ if(page==='setup'||(page==='welcome'&&!state.setupDone)){renderSetup();return;}
  if(page==='welcome'||page==='styling'){renderStylingPage();return;}
  document.querySelectorAll('nav button').forEach(button=>{if(button.dataset.page===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
  if(page==='street'){

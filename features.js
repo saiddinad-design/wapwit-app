@@ -164,3 +164,53 @@ function handleExtraSubmit(event){
  if(!/^https:\/\//i.test(url)||!name){notify(L('Use an address that starts with https://','https:// ile başlayan bir adres yapıştır'));return true;}
  state.items.push({id:crypto.randomUUID(),name,category:data.get('category'),image:url,place:'',added:dayKey(0)});logActivity('added');save();modal.close();page='closet';filter='active';render();notify(L('Added to your wardrobe.','Dolabına eklendi.'));return true;
 }
+
+/* ---------- first 10 pieces setup ---------- */
+const SETUP_GOAL=10;
+let setupStep='intro', setupCat='all';
+const ownCount=()=>state.items.filter(e=>ownItem(e)&&!e.sell).length;
+const setupSource=()=>state.items.filter(e=>!ownItem(e)&&(e.image||sampleGarmentPhotos[e.id])&&inEdit(e));
+function setupSel(){state.setupPick=(state.setupPick||[]).filter(id=>item(id));return state.setupPick;}
+function setupBanner(){
+ if(state.setupDone||ownCount()>=SETUP_GOAL)return '';
+ const n=Math.min(ownCount(),SETUP_GOAL);
+ return '<button class="x-chal x-setup-b" data-setup-open>'+svgIcon.hanger+'<span><b>'+L('Set up your wardrobe','Dolabını kur')+'</b><small>'+L('Pick the 10 pieces you wore this week.','Bu hafta giydiğin 10 parçayı seç.')+'</small></span><em>'+n+'/'+SETUP_GOAL+'</em></button>';
+}
+function renderSetup(){
+ document.querySelectorAll('nav button').forEach(b=>b.removeAttribute('aria-current'));
+ const sel=setupSel(), total=ownCount()+sel.length, pct=Math.min(100,total/SETUP_GOAL*100);
+ if(setupStep==='intro'){
+  app.innerHTML='<section class="x-setup-hero"><div class="x-setup-pics" aria-hidden="true"><img src="garments/butter-knit.webp" alt=""><img src="jeans.webp" alt=""><img src="garments/red-flats.webp" alt=""><img src="garments/navy-coat.webp" alt=""></div><h1>'+L('Set up your wardrobe in 3 minutes','Dolabını 3 dakikada kur')+'</h1><p>'+L('Pick the 10 pieces you wore this week. Tap similar ones from our catalogue or snap your own. Your first outfit is ready at the end.','Bu hafta giydiğin 10 parçayı seç. Katalogdan benzerine dokun ya da kendi fotoğrafını çek. Sonunda ilk kombinin hazır.')+'</p></section>'+
+  '<div class="x-actions"><button class="button primary" data-setup-go="pick">'+L('Start','Başla')+'</button><button class="button" data-styling-start="sample">'+L('Look at a sample wardrobe first','Önce örnek dolaba göz at')+'</button></div>';return;
+ }
+ if(setupStep==='done'){
+  const mine=state.items.filter(e=>ownItem(e)&&!e.sell);
+  const pick=['Outerwear','Top','Bottom','Shoes'].map(c=>mine.find(e=>e.category===c)).filter(Boolean);
+  app.innerHTML='<section class="x-setup-hero"><span class="x-badge">'+mine.length+'</span><h1>'+L('Your wardrobe is ready','Dolabın hazır')+'</h1><p>'+L('Here is a first outfit from your own pieces. Roll the dice in Dress me for more.','İşte kendi parçalarından ilk kombinin. Daha fazlası için Kombinle’de zar at.')+'</p>'+
+  (pick.length?'<div class="x-first">'+pick.map(e=>'<div>'+image(e)+'<span>'+escapeHtml(t(e.name))+'</span></div>').join('')+'</div>':'')+'</section>'+
+  '<div class="x-actions"><button class="button primary" data-setup-finish="dress">'+L('Open Dress me','Kombinle’yi aç')+'</button><button class="button" data-setup-finish="home">'+L('Go to my wardrobe','Dolabıma git')+'</button></div>';return;
+ }
+ const src=setupSource(), cats=['all',...categoryOrder.filter(c=>src.some(e=>e.category===c))];
+ const list=src.filter(e=>setupCat==='all'||e.category===setupCat);
+ app.innerHTML='<div class="x-head"><button class="x-back" data-setup-go="intro" aria-label="'+L('Back','Geri')+'">‹</button><h1>'+L('What did you wear this week?','Bu hafta ne giydin?')+'</h1></div>'+
+ '<p class="x-hint">'+L('Tap the pieces that look like yours. Exact match is not needed.','Seninkine benzeyen parçalara dokun. Birebir aynısı olması gerekmez.')+'</p>'+
+ '<div class="chips x-setup-cats">'+cats.map(c=>'<button class="chip" data-setup-cat="'+c+'" aria-pressed="'+(setupCat===c)+'">'+(c==='all'?L('All','Tümü'):categoryLabels[c])+'</button>').join('')+'</div>'+
+ '<div class="x-setup-grid"><button class="x-setup-photo" data-setup-photo>'+svgIcon.camera+'<span>'+L('Add my own photo','Kendi fotoğrafımı ekle')+'</span></button>'+
+ list.map(e=>{const on=sel.includes(e.id);return '<button class="x-setup-item" data-setup-pick="'+e.id+'" aria-pressed="'+on+'">'+image(e)+'<span>'+escapeHtml(t(e.name))+'</span><i aria-hidden="true">✓</i></button>'}).join('')+'</div>'+
+ '<div class="x-setup-bar"><div class="x-setup-count"><b>'+Math.min(total,SETUP_GOAL)+'/'+SETUP_GOAL+'</b><div class="x-bar"><i style="width:'+pct+'%"></i></div></div><button class="button primary" data-setup-commit '+(total<3?'disabled':'')+'>'+(total>=SETUP_GOAL?L('Done','Tamam'):total>=3?L('Done for now','Şimdilik bu kadar'):L('Pick at least 3','En az 3 seç'))+'</button></div>';
+}
+const _handleExtraClick=handleExtraClick;
+handleExtraClick=function(d){
+ if(d.setupOpen!==undefined){setupStep=ownCount()?'pick':'intro';page='setup';render();window.scrollTo({top:0});return true;}
+ if(d.setupGo){setupStep=d.setupGo;state.started=true;save();page='setup';render();window.scrollTo({top:0});return true;}
+ if(d.setupCat){setupCat=d.setupCat;render();return true;}
+ if(d.setupPick){const sel=setupSel(),i=sel.indexOf(d.setupPick);if(i>=0)sel.splice(i,1);else sel.push(d.setupPick);save();const y=scrollY;render();window.scrollTo({top:y});return true;}
+ if(d.setupPhoto!==undefined){addItem();return true;}
+ if(d.setupCommit!==undefined){
+  for(const id of setupSel()){const src=item(id);if(!src)continue;state.items.push({id:crypto.randomUUID(),name:src.name,category:src.category,image:src.image||sampleGarmentPhotos[src.id],place:'',added:dayKey(0)});logActivity('added');}
+  state.setupPick=[];state.setupDone=true;wardrobeSource='mine';state.stylingSource='mine';state.dressPick={};state.started=true;save();setupStep='done';render();window.scrollTo({top:0});return true;}
+ if(d.setupFinish){page=d.setupFinish==='dress'?'styling':'closet';if(d.setupFinish==='dress')stylingTab='dress';render();window.scrollTo({top:0});return true;}
+ return _handleExtraClick(d);
+};
+const _homeTop2=homeTop;
+homeTop=function(){const html=_homeTop2();const b=setupBanner();return b?html.replace('<div class="h-chal">','<div class="h-chal">'+b+'</div><div class="h-chal">'):html;};
