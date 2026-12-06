@@ -1,6 +1,6 @@
-const stylingTabs={mix:'Mix pieces',canvas:'Outfit canvas'};
+const stylingTabs={dress:'Dress me',mix:'Mix pieces',canvas:'Outfit canvas'};
 const mixCategories=['Outerwear','Top','Bottom','Dress','Shoes','Accessory'];
-let stylingTab='mix';
+let stylingTab='dress';
 let wardrobeSource='sample';
 let weatherChoice='Any weather';
 let forecastNote='';
@@ -46,6 +46,7 @@ function renderStylingPage(){
   app.innerHTML='<section class="onboarding"><div class="onboarding-copy"><h1>Make more of your wardrobe.</h1><p>Start with a sample look or add a piece you wear all the time.</p><div class="actions"><button class="button primary" data-styling-start="sample">Explore a sample wardrobe</button><button class="button" data-styling-start="mine">Add my clothes</button><button class="button" data-page="feed">Explore looks</button></div></div><div class="onboarding-photos" aria-hidden="true"><img src="midnight-cream.webp" alt=""><img src="cardigan.webp" alt=""><img src="soft-tailoring.webp" alt=""></div></section>';
   return;
  }
+ if(stylingTab==='dress'){renderDressMe(stylingHeading());return;}
  const selected=styledPieces();
  const pool=stylingPool();
  if(stylingTab==='boards')stylingTab='mix';

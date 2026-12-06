@@ -211,6 +211,8 @@ function render(){
   app.innerHTML='<div class="intro"><div><h1>Istanbul Street Edit</h1><p>Find a look you like and try it with pieces from your wardrobe.</p></div>'+editSwitch()+'</div>'+seasonSwitch()+seasonBoard()+'<div class="street-grid">'+cards.map(edit=>'<article class="street-card'+(edit.edit?' styling-card':'')+'">'+outfitVisual(looks[edit.look],true)+'<div><h2>'+edit.title+'</h2><p>'+edit.description+'</p>'+(edit.palette?stylingPalette(edit.palette):'')+'<button class="button primary" data-match="'+edit.look+'">Use my clothes</button><button class="button" data-styling-pin="'+edit.look+'">Save inspiration</button>'+(edit.source?'<a href="'+edit.source+'" target="_blank" rel="noopener noreferrer">'+edit.sourceLabel+'</a>':'')+'</div></article>').join('')+'</div><div class="trend-sources"><strong>Trend references</strong> <a href="https://shopmy.us/shop/thecuratededit.studio?Section_id=477203&amp;tab=collections" target="_blank" rel="noopener noreferrer">The Curated Edit on ShopMy</a> <a href="studio/index.html#shop">Shop the Look on the WAPWIT website</a> <a href="https://www.zara.com/tr/tr/kadin-yuksek-bel-genis-paca-kot-pantolon-l17970.html" target="_blank" rel="noopener noreferrer">Zara wide-leg denim</a> <a href="https://www.zara.com/tr/tr/kadin-bordo-ceket-l18780.html" target="_blank" rel="noopener noreferrer">Zara burgundy layers</a> <a href="https://www.bershka.com/tr/suni-deri-bomber-ceket-c0p230420864.html" target="_blank" rel="noopener noreferrer">Bershka bomber</a></div>';return;
  }
  if(page==='closet'){renderCloset();return;}
+ if(page==='stats'){renderStats();return;}
+ if(page==='challenge'){renderChallenge();return;}
  if(page==='sort'){renderSort();return;}
  if(page==='week'){
   app.innerHTML='<h1>Your week</h1><div class="week-shortcuts"><button class="button primary" data-page="looks">What to wear tomorrow</button><button class="button" data-page="saved">Saved outfits</button></div><ol class="week-list">'+Array.from({length:7},(_,i)=>weekRow(i+1)).join('')+'</ol>';return;
@@ -257,7 +259,7 @@ function details(entry){
  openDialog('<h2>'+escapeHtml(entry.name)+'</h2>'+image(entry)+'<label>Where is it?<input id="location" maxlength="60" value="'+escapeHtml(entry.place)+'"></label><button class="button" data-location="'+entry.id+'">Save location</button>'+wardrobeDetailExtras(entry)+
  (page==='looks'&&alternatives.length?'<label>Swap this piece<select id="replacement">'+alternatives.map(other=>'<option value="'+other.id+'">'+escapeHtml(other.name)+'</option>').join('')+'</select></label><button class="button primary" data-swap="'+entry.id+'">Swap piece</button>':''));
 }
-function addItem(){openDialog('<h2>Add a piece</h2><form id="add-form"><label>Photo<input name="photo" type="file" accept="image/*" required></label><label>Name<input name="name" maxlength="60" required></label><label>Category<select name="category"><option value="Top">Top</option><option value="Outerwear">Outerwear</option><option value="Bottom">Bottom</option><option value="Shoes">Shoes</option><option value="Accessory">Accessory</option><option value="Dress">Dress</option></select></label><label>Location (optional)<input name="location" maxlength="60"></label><button class="button primary">Add to wardrobe</button></form>');}
+function addItem(){openDialog('<h2>Add a piece</h2><form id="add-form"><label>Photo<input name="photo" type="file" accept="image/*" required></label><label>Name<input name="name" maxlength="60" required></label><label>Category<select name="category"><option value="Top">Top</option><option value="Outerwear">Outerwear</option><option value="Bottom">Bottom</option><option value="Shoes">Shoes</option><option value="Accessory">Accessory</option><option value="Dress">Dress</option></select></label><label>Location (optional)<input name="location" maxlength="60"></label>'+colorPriceFields()+'<button class="button primary">Add to wardrobe</button></form>');}
 function readImage(file){return new Promise((resolve,reject)=>{if(!file?.type.startsWith('image/')){reject();return;}const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const ratio=Math.min(1,900/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.82));};img.src=reader.result;};reader.readAsDataURL(file);});}
 document.addEventListener('click',event=>{
  const button=event.target.closest('button');if(!button)return;
@@ -283,6 +285,7 @@ document.addEventListener('click',event=>{
   render();return;
  }
  if(d.season){seasonFilter=d.season;render();return;}
+ if(handleExtraClick(d))return;
  if(handleFeedClick(d))return;
  if(handleStylingClick(d))return;
  if(handleWardrobeClick(d))return;
@@ -319,9 +322,10 @@ document.addEventListener('click',event=>{
 document.addEventListener('change',async event=>{if(event.target.id!=='reference')return;try{state.photo=await readImage(event.target.files[0]);save();profile();}catch{notify('Choose a supported image file.');}});
 document.addEventListener('submit',async event=>{
  if(handleStylingSubmit(event))return;
+ if(handleExtraSubmit(event))return;
  if(event.target.id==='closet-search'){event.preventDefault();const data=new FormData(event.target);closetQuery=data.get('query').trim();closetCategory=data.get('category');render();return;}
  if(event.target.id==='occasion-form'){event.preventDefault();const plan=new FormData(event.target).get('plan').trim();if(!plan)return;selectOccasion(occasionForPlan(plan),plan);}
- if(event.target.id==='add-form'){event.preventDefault();const data=new FormData(event.target);const name=data.get('name').trim();if(!name)return;const submit=event.target.querySelector('button');submit.disabled=true;try{const photo=await readImage(data.get('photo'));state.items.push({id:crypto.randomUUID(),name,image:photo,category:data.get('category'),place:data.get('location').trim(),added:dayKey(0)});logActivity('added');save();filter='active';render();modal.close();}catch{notify('Could not read the photo.');submit.disabled=false;}}
+ if(event.target.id==='add-form'){event.preventDefault();const data=new FormData(event.target);const name=data.get('name').trim();if(!name)return;const submit=event.target.querySelector('button');submit.disabled=true;try{const photo=await readImage(data.get('photo'));state.items.push({id:crypto.randomUUID(),name,image:photo,category:data.get('category'),place:data.get('location').trim(),added:dayKey(0),...(data.get('color')?{color:data.get('color')}:{}),...(Number(data.get('price'))>0?{price:Number(data.get('price'))}:{})});logActivity('added');save();filter='active';render();modal.close();}catch{notify('Could not read the photo.');submit.disabled=false;}}
 });
 wardrobeSource=state.stylingSource;
 if(location.hash==='#feed')page='feed';
