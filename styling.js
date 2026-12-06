@@ -1,4 +1,4 @@
-const stylingTabs={dress:'Dress me',mix:'Mix pieces',canvas:'Outfit canvas'};
+const stylingTabs={dress:'Dress me',mix:'Pieces',canvas:'Canvas'};
 const mixCategories=['Outerwear','Top','Bottom','Dress','Shoes','Accessory'];
 let stylingTab='dress';
 let wardrobeSource='sample';

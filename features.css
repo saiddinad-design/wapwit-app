@@ -132,3 +132,20 @@
 .x-first div{background:#f2f3f5;border-radius:16px;padding:6px;display:grid;gap:4px;font-size:12px}
 .x-first img{width:100%;height:84px;object-fit:contain;mix-blend-mode:multiply}
 .x-setup-b svg{fill:none;stroke:var(--brand-blue);stroke-width:1.8}
+/* Styling room: symmetric header */
+.wapwit-app .styling-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;max-width:720px;margin:4px auto 0;flex-wrap:nowrap}
+.wapwit-app .styling-heading h1{margin:0;font-size:clamp(30px,7vw,40px);line-height:1}
+.wapwit-app .styling-heading p{grid-column:1/-1;grid-row:2;margin:4px 0 0;font-size:14px}
+.wapwit-app .styling-heading .edit-switch{grid-column:2;grid-row:1}
+.wapwit-app .styling-tabs{max-width:720px;margin:14px auto 10px}
+.wapwit-app .styling-controls{display:block;max-width:720px;margin:0 auto 8px}
+.wapwit-app .styling-controls .edit-switch{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.wapwit-app .styling-controls .edit-switch button{min-height:42px}
+.wapwit-app .styling-controls>.button{display:none}
+.wapwit-app .weather-controls{max-width:720px;margin:8px auto 12px;justify-content:center}
+.wapwit-app .styling-rail,.wapwit-app .outfit-board,.wapwit-app .styling-actions{max-width:720px;margin-left:auto;margin-right:auto}
+.x-hint{text-align:center;max-width:720px;margin:4px auto 10px}
+.dress-scroll{--iw:min(44vw,170px);padding:4px 0!important}
+.dress-scroll::before,.dress-scroll::after{content:"";flex:0 0 calc(50% - var(--iw)/2 - 10px)}
+.dress-item{flex:0 0 var(--iw)!important}
+.dress{grid-template-columns:minmax(0,1fr)}.dress-row,.dress-scroll{min-width:0;width:100%}

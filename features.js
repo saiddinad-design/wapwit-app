@@ -1,5 +1,5 @@
 // WAPWIT extras: Dress me (Kombinle), wardrobe stats, the 30-day challenge and the Create sheet.
-Object.assign(trText,{'Dress me':'Kombinle'});
+Object.assign(trText,{'Dress me':'Kombinle','Pieces':'Parçalar','Canvas':'Tuval'});
 
 /* ---------- shared ---------- */
 const ownItem=entry=>!menIds.has(entry.id)&&!womenIds.has(entry.id);
@@ -22,7 +22,7 @@ function dressSelection(){state.dressPick=state.dressPick||{};return dressPool()
 function renderDressMe(heading){
  state.dressPick=state.dressPick||{};
  const rows=dressPool();
- const source='<div class="styling-controls"><div class="edit-switch" aria-label="'+L('Wardrobe source','Dolap')+'"><button data-styling-source="sample" aria-pressed="'+(wardrobeSource==='sample')+'">'+L('Sample wardrobe','Örnek dolap')+'</button><button data-styling-source="mine" aria-pressed="'+(wardrobeSource==='mine')+'">'+L('My wardrobe','Benim dolabım')+'</button></div><button class="button" data-quick-menu>'+L('Add a piece','Parça ekle')+'</button></div>';
+ const source='<div class="styling-controls"><div class="edit-switch" aria-label="'+L('Wardrobe source','Dolap')+'"><button data-styling-source="sample" aria-pressed="'+(wardrobeSource==='sample')+'">'+L('Sample wardrobe','Örnek dolap')+'</button><button data-styling-source="mine" aria-pressed="'+(wardrobeSource==='mine')+'">'+L('My wardrobe','Dolabım')+'</button></div><button class="button" data-quick-menu>'+L('Add a piece','Parça ekle')+'</button></div>';
  if(!rows.length){app.innerHTML=heading+source+'<div class="x-empty"><strong>'+L('Your rails are empty','Askıların boş')+'</strong><p>'+L('Add a top, a bottom and shoes to start dressing.','Kombinlemeye başlamak için bir üst, bir alt ve bir ayakkabı ekle.')+'</p><button class="button primary" data-quick-menu>'+L('Add a piece','Parça ekle')+'</button></div>';return;}
  const saved=(state.dressSaved||[]).slice(-6).reverse();
  app.innerHTML=heading+source+
@@ -31,16 +31,16 @@ function renderDressMe(heading){
   '<button class="dress-arrow prev" data-dress-step="'+row.cat+':-1" aria-label="'+L('Previous','Önceki')+' '+row.label+'">‹</button>'+
   '<div class="dress-scroll">'+row.list.map(entry=>'<div class="dress-item" data-id="'+entry.id+'">'+image(entry)+'<span>'+escapeHtml(t(entry.name))+'</span></div>').join('')+'</div>'+
   '<button class="dress-arrow next" data-dress-step="'+row.cat+':1" aria-label="'+L('Next','Sonraki')+' '+row.label+'">›</button></section>').join('')+'</div>'+
- '<div class="dress-bar"><button class="dress-dice" data-dress-dice aria-label="'+L('Roll the dice','Zar at')+'">'+svgIcon.dice+'</button><button class="button" data-dress-save>'+L('Save outfit','Kombini kaydet')+'</button><button class="button primary" data-dress-wear>'+L('Wear tomorrow','Yarın giy')+'</button></div>'+
+ '<div class="dress-bar"><button class="dress-dice" data-dress-dice aria-label="'+L('Roll the dice','Zar at')+'">'+svgIcon.dice+'</button><button class="button" data-dress-save>'+L('Save','Kaydet')+'</button><button class="button primary" data-dress-wear>'+L('Wear tomorrow','Yarın giy')+'</button></div>'+
  (saved.length?'<section class="dress-saved"><h2>'+L('Saved outfits','Kaydettiğin kombinler')+'</h2><div class="dress-saved-row">'+saved.map(o=>'<div class="dress-mini">'+o.ids.map(item).filter(Boolean).map(entry=>image(entry)).join('')+'</div>').join('')+'</div></section>':'');
  requestAnimationFrame(initDress);
 }
 function initDress(){
  document.querySelectorAll('.dress-row').forEach(row=>{
   const cat=row.dataset.dressRow, sc=row.querySelector('.dress-scroll'), items=[...sc.children];
-  const go=(i,smooth)=>{const el=items[i];if(!el)return;sc.scrollTo({left:el.offsetLeft-(sc.clientWidth-el.clientWidth)/2,behavior:smooth?'smooth':'auto'});};
+  const go=(i,smooth)=>{const el=items[i];if(!el)return;sc.scrollTo({left:el.offsetLeft-sc.offsetLeft-(sc.clientWidth-el.clientWidth)/2,behavior:smooth?'smooth':'auto'});};
   go(Math.min(state.dressPick[cat]||0,items.length-1),false);
-  let tm;sc.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const mid=sc.scrollLeft+sc.clientWidth/2;let best=0,bd=1e9;items.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.clientWidth/2-mid);if(d<bd){bd=d;best=i}});state.dressPick[cat]=best;items.forEach((el,i)=>el.classList.toggle('on',i===best));save();},90);},{passive:true});
+  let tm;sc.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const mid=sc.scrollLeft+sc.clientWidth/2;let best=0,bd=1e9;items.forEach((el,i)=>{const d=Math.abs(el.offsetLeft-sc.offsetLeft+el.clientWidth/2-mid);if(d<bd){bd=d;best=i}});state.dressPick[cat]=best;items.forEach((el,i)=>el.classList.toggle('on',i===best));save();},90);},{passive:true});
   items.forEach((el,i)=>el.classList.toggle('on',i===(state.dressPick[cat]||0)));
   row._go=go;row._n=items.length;
  });
