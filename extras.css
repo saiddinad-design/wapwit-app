@@ -24,7 +24,7 @@
 .reel .row{display:flex;flex-wrap:wrap;gap:6px}
 .pill{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;font-weight:700;font-size:.875rem;text-decoration:none;border:1px solid var(--brand-blue);color:var(--brand-blue)}
 .pill.solid{background:var(--brand-blue);color:#fff}
-.brands-hero{background:var(--brand-blue);color:#fff}.brands-hero .mini{padding-block:40px}
+.brands-hero{background:var(--ink);color:#fff}.brands-hero .mini{padding-block:40px}
 .brands-hero p{color:#e7ebff}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
 .stat{background:var(--paper);color:var(--ink);border-radius:8px;padding:14px}
