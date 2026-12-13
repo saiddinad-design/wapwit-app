@@ -80,3 +80,14 @@
 .older-notes .journal-grid{margin-top:16px}
 @media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.spot-grid{grid-template-columns:1fr}}
+/* Membership signup (13 Dec 2026) */
+.join{text-align:center}
+.join-perks{list-style:none;padding:0;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.join-perks li{background:var(--brand-tint);color:var(--brand-blue);font-weight:700;font-size:.875rem;padding:8px 12px;border-radius:999px}
+.join-form{max-width:520px;margin:0 auto;display:grid;gap:10px;text-align:left}
+.join-form input[type=text],.join-form input[type=email]{min-height:48px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.join-consent{display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--muted);line-height:1.45}
+.join-consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.join-form .button{justify-content:center;min-height:48px}
+.join-note{min-height:1.4em;margin:10px auto 0;font-size:.9375rem;color:var(--brand-blue);font-weight:600}
+.footer-join{display:inline-flex;margin-top:8px;background:var(--brand-sky);color:var(--brand-blue)}

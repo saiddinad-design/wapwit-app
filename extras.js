@@ -31,3 +31,23 @@ for(const f of document.querySelectorAll('.waitlist')){
   });
 }
 }
+// Membership signup. When data-endpoint is set (the Brevo form address), sign-ups are sent there and stored in the WAPWIT list.
+(function(){
+  const f=document.getElementById('join-form'); if(!f)return;
+  const note=document.getElementById('join-note');
+  const tr=()=>typeof wapwitLang!=='undefined'&&wapwitLang==='tr';
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=f.querySelector('#join-email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){note.textContent=tr()?'Geçerli bir e-posta yaz.':'Enter a valid email.';return;}
+    if(!f.querySelector('#join-consent').checked){note.textContent=tr()?'Devam etmek için onay kutusunu işaretle.':'Tick the box to continue.';return;}
+    const endpoint=f.dataset.endpoint;
+    if(!endpoint){note.textContent=tr()?'Önizleme: kayıt henüz bir listeye bağlı değil.':'Preview: sign-ups are not connected to a list yet.';return;}
+    const btn=f.querySelector('button');btn.disabled=true;
+    try{
+      await fetch(endpoint,{method:'POST',mode:'no-cors',body:new FormData(f)});
+      f.reset();note.textContent=tr()?'Teşekkürler! Onay için e-postana bak.':'Thank you! Check your inbox to confirm.';
+    }catch(err){note.textContent=tr()?'Kayıt gönderilemedi. Biraz sonra tekrar dene.':'We could not send that. Please try again shortly.';}
+    btn.disabled=false;
+  });
+})();
