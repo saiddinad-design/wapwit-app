@@ -31,3 +31,25 @@ for(const f of document.querySelectorAll('.waitlist')){
   });
 }
 }
+// Membership signup. When data-endpoint is set (the Brevo form address), sign-ups are sent there and stored in the WAPWIT list.
+(function(){
+  const f=document.getElementById('join-form'); if(!f)return;
+  const note=document.getElementById('join-note');
+  const shownAt=Date.now();
+  const tr=()=>typeof wapwitLang!=='undefined'&&wapwitLang==='tr';
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=f.querySelector('#join-email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){note.textContent=tr()?'Geçerli bir e-posta yaz.':'Enter a valid email.';return;}
+    if(!f.querySelector('#join-consent').checked){note.textContent=tr()?'Devam etmek için onay kutusunu işaretle.':'Tick the box to continue.';return;}
+    const base=f.dataset.endpoint, key=f.dataset.key;
+    if(!base||!key){note.textContent=tr()?'Önizleme: kayıt henüz bağlı değil.':'Preview: sign-ups are not connected yet.';return;}
+    const btn=f.querySelector('button');btn.disabled=true;
+    try{
+      const r=await fetch(base+'/rest/v1/rpc/wapwit_join',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({p_email:email,p_first_name:f.querySelector('#join-name').value.trim(),p_consent:true,p_hp:f.querySelector('#join-website').value,p_elapsed_ms:Date.now()-shownAt,p_lang:tr()?'tr':'en'})});
+      if(!r.ok)throw new Error(r.status);
+      f.reset();note.textContent=tr()?'Teşekkürler, artık WAPWIT üyesisin!':'Thank you, you are now a WAPWIT member!';
+    }catch(err){note.textContent=tr()?'Kayıt gönderilemedi. Biraz sonra tekrar dene.':'We could not send that. Please try again shortly.';}
+    btn.disabled=false;
+  });
+})();
