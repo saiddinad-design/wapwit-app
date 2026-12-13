@@ -6,7 +6,8 @@
   const prev=last.get(key);
   const go=()=>{pill.style.left=box.l+'px';pill.style.right=box.r+'px';pill.style.top=box.t+'px';pill.style.bottom=box.b+'px';};
   pill.classList.toggle('off',!on);
-  if(!prev||still.matches||(prev.l===box.l&&prev.r===box.r)){pill.classList.remove('go-left','go-right');go();}
+  if(prev&&prev.l===box.l&&prev.r===box.r&&!still.matches){go();}
+  else if(!prev||still.matches){pill.classList.remove('go-left','go-right');go();}
   else{
    pill.classList.remove('go-left','go-right');
    pill.style.left=prev.l+'px';pill.style.right=prev.r+'px';pill.style.top=box.t+'px';pill.style.bottom=box.b+'px';
