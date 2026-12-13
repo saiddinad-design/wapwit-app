@@ -136,7 +136,7 @@ figcaption span{color:var(--muted);text-align:right}
   text-decoration: underline;
   text-underline-offset: .24em;
 }
-.affiliate-disclosure { margin-top: 9px; padding-inline-start: 12px; border-inline-start: 2px solid var(--brand-sky); }
+.affiliate-disclosure { margin-top: 9px; padding-inline-start: 12px; border-inline-start: 2px solid var(--brand-blue); }
 #retailers, #affiliate-info { scroll-margin-top: 20px; }
 #retailers:target, #affiliate-info:target { outline: 2px solid var(--brand-blue); outline-offset: 5px; }
 .product { position: relative; }
@@ -171,7 +171,7 @@ figcaption span{color:var(--muted);text-align:right}
 .battle-prompt {
   display: inline-block;
   padding: 5px 13px;
-  border: 1px solid var(--brand-sky);
+  border: 1px solid var(--brand-blue);
   border-radius: 999px;
   background: var(--paper);
   color: var(--brand-blue);
@@ -518,7 +518,7 @@ figcaption span{color:var(--muted);text-align:right}
 .footer-copy{justify-self:center;text-align:center}
 .footer-social{justify-self:end;display:flex;gap:10px}
 .footer-social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgb(255 255 255/.4);border-radius:50%;color:#fff}
-.footer-social a:hover{background:var(--brand-sky);border-color:var(--brand-sky);color:#ffffff}
+.footer-social a:hover{background:#fff;border-color:#fff;color:var(--brand-blue)}
 .footer-social svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
 .footer-social svg .fill{fill:currentColor;stroke:none}
 @media(max-width:520px){.footer-bottom{grid-template-columns:1fr auto;row-gap:12px}.footer-copy{grid-column:1/-1;grid-row:2;justify-self:start;text-align:left}}
