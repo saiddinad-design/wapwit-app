@@ -119,3 +119,5 @@
 #journal #next-shoot .button{background:#fff;color:var(--ink);border:0;border-radius:999px;min-height:46px;padding:0 26px;display:inline-flex;align-items:center;font-weight:700}
 #journal #next-shoot .button:hover{background:var(--ink);color:#fff}
 #journal #next-shoot .demo-note{font-size:13px;margin-top:6px}
+#journal #next-shoot .ns-time::before{content:" · "}
+@media(max-width:600px){#journal #next-shoot h3 span{display:block}#journal #next-shoot .ns-time::before{content:none}}
