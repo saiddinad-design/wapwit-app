@@ -6,7 +6,7 @@ Object.assign(trText,{
  'STYLE. REWEAR. DECLUTTER. GET INSPIRED.':'KOMBİNLE. YENİDEN GİY. AYIKLA. İLHAM AL.','Get the weekly edit':'Haftalık seçkiye katıl',
  'One email a week: what Istanbul is wearing and how to style it with what you own.':'Haftada bir e-posta: İstanbul ne giyiyor ve bunu kendi kıyafetlerinle nasıl kombinlersin.',
  'Join the list':'Listeye katıl','Discover':'Keşfet','The app':'Uygulama','Write to us':'Bize yaz','Instagram @wapwit':'Instagram @wapwit','Download':'İndir',
- '© 2025 WAPWIT · Istanbul, Türkiye':'© 2025 WAPWIT · İstanbul, Türkiye','WAPWIT on Instagram':'Instagram’da WAPWIT','WAPWIT on TikTok':'TikTok’ta WAPWIT','you@email.com':'sen@eposta.com',
+ '© 2026 WAPWIT · Istanbul, Türkiye':'© 2026 WAPWIT · İstanbul, Türkiye','WAPWIT on Instagram':'Instagram’da WAPWIT','WAPWIT on TikTok':'TikTok’ta WAPWIT','you@email.com':'sen@eposta.com',
  'Style.':'Kombinle.','Rewear.':'Yeniden giy.','Declutter.':'Ayıkla.','Get inspired.':'İlham al.',
  'Skip to content':'İçeriğe geç','Digital wardrobe':'Dijital dolap','Open the app':'Uygulamayı aç','WAPWIT Studio home':'WAPWIT Studio ana sayfa',
  'Studio navigation':'Site menüsü','Account navigation':'Hesap menüsü','Event films':'Etkinlik filmleri','Films':'Filmler','Wardrobe':'Dolap','Istanbul':'İstanbul',
