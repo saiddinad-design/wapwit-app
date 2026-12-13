@@ -1,10 +1,10 @@
 :root {
-  --brand-blue: #56702D;
-  --brand-blue-hover: #4E6629;
-  --brand-sky: #C8442A;
-  --brand-red: #C8442A;
-  --brand-red-hover: #B83A22;
-  --brand-tint: #eef2e6;
+  --brand-blue: #CF1A6B;
+  --brand-blue-hover: #B8155F;
+  --brand-sky: #F57E1E;
+  --brand-red: #F57E1E;
+  --brand-red-hover: #E06A0F;
+  --brand-tint: #fdeef4;
   --ink: #1B1E2E;
   --bg: #f2f2f0;
   --paper: #ffffff;
@@ -44,7 +44,7 @@
   border: 0;
   border-radius: 4px;
   background: var(--brand-sky);
-  color: var(--paper);
+  color: var(--ink);
   font: inherit;
   text-align: center;
   text-decoration: none;
