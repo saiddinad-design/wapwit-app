@@ -96,3 +96,5 @@
 
 /* Campaign colour: neon pink only for drops, events and new things */
 .join .label{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--campaign);color:#fff}
+.join-perks{flex-direction:column;align-items:stretch;max-width:340px}
+.join-perks li{text-align:center}

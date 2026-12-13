@@ -94,7 +94,7 @@ header :focus-visible{outline-color:var(--paper)}
 
 :root{--app-heading:'Newsreader',Georgia,serif;--app-sans:'Plus Jakarta Sans',Arial,sans-serif}
 body{font-family:var(--app-sans)}
-h1,h2,.outfit-intro h1,.outfit-layout .panel-head h2,.outfit-occasion h2{font-family:var(--app-heading);font-weight:800;letter-spacing:-.02em}
+h1,h2,.outfit-intro h1,.outfit-layout .panel-head h2,.outfit-occasion h2{font-family:var(--app-heading);font-weight:600;text-wrap:balance;letter-spacing:-.02em}
 h1,.outfit-intro h1{font-size:clamp(38px,5.3vw,73px);line-height:.99}
 h2,.outfit-layout .panel-head h2{font-size:clamp(29px,3.25vw,46px);line-height:1.05}
 .outfit-occasion h2{font-size:clamp(24px,3vw,34px)}
