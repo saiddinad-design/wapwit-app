@@ -36,3 +36,10 @@
 .mini h2.sec{margin:36px 0 8px;font-size:1.4rem}
 .mini footer{margin-top:40px;font-size:.8125rem;color:var(--muted)}
 .mt8{margin-top:8px}.mt16{margin-top:16px}.invert{filter:brightness(0) invert(1)}.brands-hero .demo-note{color:#e7ebff}
+/* What Istanbul wore this week: centred, symmetric */
+.weekly .section-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:24px}
+.weekly .section-heading>p{max-width:none;margin:0}
+.weekly-grid li{text-align:center}
+.weekly-grid .frame{display:block;overflow:hidden;border-radius:6px;aspect-ratio:3/5;background:var(--line)}
+.weekly-grid .frame img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:scale(1.08)}
+.weekly .demo-note{text-align:center;margin-top:12px}
