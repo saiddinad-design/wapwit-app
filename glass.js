@@ -16,7 +16,7 @@
   }
   if(on)last.set(key,box);
  }
- function boxOf(holder,btn){return{l:btn.offsetLeft,r:holder.clientWidth-btn.offsetLeft-btn.offsetWidth,t:btn.offsetTop,b:holder.clientHeight-btn.offsetTop-btn.offsetHeight};}
+ function boxOf(holder,btn){const h=holder.getBoundingClientRect(),b=btn.getBoundingClientRect(),x=h.left+holder.clientLeft,y=h.top+holder.clientTop,r2=v=>Math.round(v*10)/10;return{l:r2(b.left-x),r:r2(x+holder.clientWidth-b.right),t:r2(b.top-y),b:r2(y+holder.clientHeight-b.bottom)};}
  // Segments
  function segs(){
   document.querySelectorAll('#app .edit-switch,#app .x-seg,#app .styling-tabs').forEach(g=>{
