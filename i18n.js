@@ -89,7 +89,7 @@ const trText={
  'WAPWIT website':'WAPWIT web sitesi','See Fit Battle on the WAPWIT website':'Fit Battle’ı WAPWIT sitesinde gör','Shop the Look on the WAPWIT website':'WAPWIT sitesinde Shop the Look',
  'Website':'Web sitesi',
  // Feature and look names
- 'Fit Battle':'Kombin Düellosu','What People Are Wearing In Türkiye':'Türkiye’de İnsanlar Ne Giyiyor','Styling view':'Stil görünümü',
+ 'Fit Battle':'Kombin Düellosu','What People Are Wearing In Türkiye':'Türkiye’de insanlar ne giyiyor','Styling view':'Stil görünümü',
  'Shop the Look on the WAPWIT website':'WAPWIT sitesinde Shop the Look','Suud Collection Event':'Suud Collection Etkinliği',
  'Butter & Denim':'Tereyağı & Denim','Charcoal Tailoring':'Antrasit Takım','Olive Layers':'Haki Katmanlar','Double Denim':'Çift Denim','Soft Tailoring':'Yumuşak Takım',
  'Cargo Layers':'Kargo Katmanlar','Midnight & Cream':'Gece & Krem','Warm Texture':'Sıcak Doku','Navy over Denim':'Denim Üstü Lacivert','Corduroy Accent':'Kadife Detay',

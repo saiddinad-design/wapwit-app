@@ -25,7 +25,7 @@ Object.assign(trText,{
  // Event films
  'Event films from Istanbul':'İstanbul’dan etkinlik filmleri','Openings, pop-ups and the people who show up. Street-style films shot by WAPWIT.':'Açılışlar, pop-up’lar ve oraya gelen insanlar. WAPWIT’in çektiği sokak stili filmleri.',
  'Invite WAPWIT to an event':'WAPWIT’i etkinliğine davet et','Watch on Instagram':'Instagram’da izle','Browse the reel archive':'Reel arşivine göz at',
- 'What People Are Wearing in Istanbul':'İstanbul’da İnsanlar Ne Giyiyor','Style and scent':'Stil ve koku',
+ 'What People Are Wearing in Istanbul':'İstanbul’da insanlar ne giyiyor','Style and scent':'Stil ve koku',
  // Wardrobe preview
  'Try the wardrobe app':'Dolap uygulamasını dene','Build an outfit':'Kombin kur','Mix the sample pieces or try a new combination with clothes you’ve added.':'Örnek parçaları karıştır ya da eklediğin kıyafetlerle yeni bir kombin dene.',
  'Open the styling room':'Stil odasını aç','Plan your week':'Haftanı planla','Pick a look for tomorrow or set one aside for later in the week.':'Yarın için bir kombin seç ya da haftanın ilerisi için bir tane ayır.',
@@ -84,7 +84,7 @@ Object.assign(trText,{
  'Start with the city’s cultural calendars and leave room for one unplanned stop. A gallery opening can fit naturally into a waterfront walk or an afternoon around Galata.':'Şehrin kültür takvimleriyle başla, plansız bir durağa da yer bırak. Bir galeri açılışı, sahil yürüyüşüne ya da Galata civarındaki bir öğleden sonraya kendiliğinden sığar.',
  'Style From Local Brands':'Yerel Markalardan Stil',
  'Look at an outfit one piece at a time. A strong jacket from a local label can carry the look with jeans and shoes already in your wardrobe.':'Kombine parça parça bak. Yerel bir markadan güçlü bir ceket, dolabındaki jean ve ayakkabılarla bütün görünümü taşıyabilir.',
- 'What People Are Wearing in Karaköy':'Karaköy’de İnsanlar Ne Giyiyor',
+ 'What People Are Wearing in Karaköy':'Karaköy’de insanlar ne giyiyor',
  'Take a cue from the shape of the outfit: roomy trousers, a layer with structure and shoes you can walk in. Rebuild that proportion with the clothes you already own.':'Kombinin formundan ilham al: bol pantolon, duruşlu bir katman ve yürünebilir ayakkabı. Bu oranı zaten sahip olduğun kıyafetlerle yeniden kur.',
  // Contact and footer
  'Get in touch':'Bize ulaş','Invite us to an Istanbul event, share a local style story or ask about the wardrobe app.':'Bizi İstanbul’daki bir etkinliğe davet et, yerel bir stil hikâyesi paylaş ya da dolap uygulamasını sor.',
