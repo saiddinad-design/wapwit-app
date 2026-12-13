@@ -11,9 +11,9 @@
 /* VOICE: a calm Istanbul pop-up you can walk around freely, like being there.
    IDEA: a 3D warehouse; look anywhere by dragging, tap the floor to walk, tap a stand to step in.
    PICTURE: the hall itself, walnut and white Japanese-shop stands on polished concrete, WAPWIT navy signs.
-   COLOUR and TYPE: navy #00249c, walnut #5a3a22, white, concrete grey; Jost names, Figtree text.
+   COLOUR and TYPE: navy #5A68AE, walnut #5a3a22, white, concrete grey; Jost names, Figtree text.
    LAYOUT: full-screen scene, slim navy bar on top, one white card for the stand you are in. */
-:root{--navy:#00249c;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5}
+:root{--navy:#5A68AE;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#d8d6d2;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;touch-action:none}
 button{font:inherit;cursor:pointer}
@@ -165,7 +165,7 @@ const brick=ctex(1024,1024,(g,w,h)=>{g.fillStyle='#dcd8d2';g.fillRect(0,0,w,h);c
     if(rnd()<.03){g.fillStyle=`rgba(150,80,55,${.12+rnd()*.18})`;g.fillRect(x+4+rnd()*60,y+4,30+rnd()*60,bh-8)}}},5,2);
 const walnut=ctex(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#5b3a22');gr.addColorStop(.5,'#6a4429');gr.addColorStop(1,'#56361f');g.fillStyle=gr;g.fillRect(0,0,w,h);
   for(let i=0;i<260;i++){g.strokeStyle=`rgba(${30+rnd()*30|0},${18+rnd()*15|0},8,${.15+rnd()*.25})`;g.lineWidth=rnd()*2.4+.4;g.beginPath();let y=rnd()*h;g.moveTo(0,y);for(let x=0;x<=w;x+=32){y+=(rnd()-.5)*5;g.lineTo(x,y)}g.stroke()}},1,1);
-function textTex(lines,{w=1024,h=170,bg='#00249c',fg='#fff',size=86,sub=34}={}){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+function textTex(lines,{w=1024,h=170,bg='#5A68AE',fg='#fff',size=86,sub=34}={}){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
   g.font=`700 ${size}px Jost, Figtree, sans-serif`;g.fillText(lines[0],w/2,lines[1]?h*.42:h/2);if(lines[1]){g.globalAlpha=.8;g.font=`500 ${sub}px Figtree, sans-serif`;g.fillText(lines[1],w/2,h*.8)}})}
 
 /* ---------- materials ---------- */
