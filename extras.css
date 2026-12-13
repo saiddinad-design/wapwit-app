@@ -59,3 +59,24 @@
 #shop .disclosure{text-align:center;margin-inline:auto}
 #shop .affiliate-disclosure{border-inline-start:0;padding:8px 12px;border-radius:6px;background:var(--brand-tint)}
 .filter-row{justify-content:center}
+/* City Diaries: where to go this week + next shoot (13 Dec 2026) */
+.next-shoot{max-width:720px;margin:0 auto 28px;padding:clamp(20px,4vw,36px);border-radius:8px;background:var(--brand-blue);color:#fff;text-align:center}
+.next-shoot .label{color:var(--brand-sky)}
+.next-shoot h3{color:#fff;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1;margin:6px 0}
+.next-shoot p{color:#e7ebff;margin:6px auto;max-width:46ch}
+.next-shoot .next-shoot-place{font-weight:700;color:#fff}
+.next-shoot .button{background:#fff;color:var(--brand-blue)}
+.next-shoot .demo-note{color:#c9d2ff;margin-top:12px}
+.spot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.spot{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.spot h3{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem)}
+.spot p{margin:0;font-size:.9375rem;color:var(--muted)}
+.spot .spot-wear{color:var(--ink)}
+.spot-links{display:flex;justify-content:center;gap:16px;margin-top:auto;padding-top:8px}
+.spot-links a{font-weight:700;color:var(--brand-blue)}
+.spot-source{text-align:center;margin-top:14px}
+.older-notes{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+.older-notes summary{cursor:pointer;font-weight:700;text-align:center;color:var(--brand-blue)}
+.older-notes .journal-grid{margin-top:16px}
+@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.spot-grid{grid-template-columns:1fr}}
