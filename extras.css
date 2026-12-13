@@ -43,3 +43,19 @@
 .weekly-grid .frame{display:block;overflow:hidden;border-radius:6px;aspect-ratio:3/5;background:var(--line)}
 .weekly-grid .frame img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:scale(1.08)}
 .weekly .demo-note{text-align:center;margin-top:12px}
+/* Symmetry pass (13 Dec 2026): every section opens with a centred heading */
+.section-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.section-heading>p{max-width:56ch;margin-inline:auto}
+.event-films-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.event-films-heading p:not(.label){margin-inline:auto}
+.event-film-card{text-align:center}
+.wardrobe-preview>h2{text-align:center}
+.studio-contact{text-align:center}
+/* Most watched on Instagram */
+.top-reels .frame{position:relative}
+.top-reels .frame img{transform:none}
+.top-reels .views{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--brand-blue);color:#fff;font-weight:700;font-size:.8125rem;line-height:1;padding:7px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:700px){.top-reels .views{font-size:.6875rem;padding:5px 7px;bottom:6px}}
+#shop .disclosure{text-align:center;margin-inline:auto}
+#shop .affiliate-disclosure{border-inline-start:0;padding:8px 12px;border-radius:6px;background:var(--brand-tint)}
+.filter-row{justify-content:center}
