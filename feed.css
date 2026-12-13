@@ -371,8 +371,8 @@
 .canvas-actions .button{border-radius:999px}
 .wapwit-app #app .button{border-radius:999px}
 /* Background: neutral light grey with white cards (no cream) */
-.wapwit-app{--cream:#FFF5EE;background:#FFF5EE}
-html:has(.wapwit-app),body.wapwit-app{background:#FFF5EE}
+.wapwit-app{--cream:#EEF0E4;background:#EEF0E4}
+html:has(.wapwit-app),body.wapwit-app{background:#EEF0E4}
 .wapwit-app .app-bar{background:rgb(255 255 255/.95)}
 .wk-day,.styling-tabs,.styling-controls .button:not(.primary){border-color:#e4e7ec!important}
 .h-cat,.mix-option{background:#fff;border-color:#e4e7ec}
