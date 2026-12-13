@@ -14,6 +14,21 @@ document.addEventListener('click',e=>{
   const all=read(),w=week();all[w]=all[w]||{};all[w][b]=(all[w][b]||0)+1;
   try{localStorage.setItem(KEY,JSON.stringify(all));}catch{}
 });
+// Anonymous click count for brands and cafés, stored in WAPWIT's Supabase (no personal data).
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="http"]');if(!a)return;
+  let host='';try{host=new URL(a.href).hostname;}catch{return;}
+  if(host===location.hostname)return;
+  const form=document.getElementById('join-form');
+  const base=form&&form.dataset.endpoint,key=form&&form.dataset.key;if(!base||!key)return;
+  const product=a.closest('.product'),spot=a.closest('.spot,.next-shoot');
+  let brand='',kind='link';
+  if(product){brand=(product.querySelector('.label')||{}).textContent||'';kind='shop';}
+  else if(spot){brand=(spot.querySelector('h3')||{}).textContent||'';kind='cafe';}
+  else{if(social.test(host))return;brand=brandOf(a)||'';}
+  brand=brand.trim().slice(0,80);if(!brand)return;
+  try{fetch(base.replace(/\/$/,'')+'/rest/v1/rpc/wapwit_click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({p_brand:brand,p_kind:kind,p_target:host})}).catch(()=>{});}catch{}
+});
 const table=document.getElementById('click-table');
 if(table){
   const all=read(),rows=[];
