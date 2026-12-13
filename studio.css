@@ -535,3 +535,5 @@ figcaption span{color:var(--muted);text-align:right}
 .drop-button:hover{background:#e8edff}
 .drop-copy .drop-note{font-size:13px;color:rgba(255,255,255,.65)}
 @media(max-width:760px){.drop-band{grid-template-columns:1fr}.drop-photo{min-height:0;aspect-ratio:16/10}}
+
+.drop-band[hidden]{display:none}

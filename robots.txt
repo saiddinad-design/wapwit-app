@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /account/
+Disallow: /drop/
 
 Sitemap: https://wapwit.com/sitemap.xml
