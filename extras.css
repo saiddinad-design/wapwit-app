@@ -60,7 +60,7 @@
 #shop .affiliate-disclosure{border-inline-start:0;padding:8px 12px;border-radius:6px;background:var(--brand-tint)}
 .filter-row{justify-content:center}
 /* City Diaries: where to go this week + next shoot (13 Dec 2026) */
-.next-shoot{max-width:720px;margin:0 auto 28px;padding:clamp(20px,4vw,36px);border-radius:8px;background:var(--brand-blue);color:#fff;text-align:center}
+.next-shoot{max-width:720px;margin:0 auto 28px;padding:clamp(20px,4vw,36px);border-radius:8px;background:var(--campaign);color:#fff;text-align:center}
 .next-shoot .label{color:rgb(255 255 255/.75)}
 .next-shoot h3{color:#fff;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1;margin:6px 0}
 .next-shoot p{color:#e7ebff;margin:6px auto;max-width:46ch}
@@ -93,3 +93,6 @@
 .footer-join{display:inline-flex;margin-top:8px;background:var(--brand-sky);color:#fff;border-color:var(--brand-sky)}
 
 .join-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Campaign colour: neon pink only for drops, events and new things */
+.join .label{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--campaign);color:#fff}

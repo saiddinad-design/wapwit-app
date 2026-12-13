@@ -18,7 +18,7 @@ nav a:hover{text-decoration:underline}
 .button-outline:hover{background:var(--brand-tint)}
 main{max-width:1600px;margin:auto;padding:0 clamp(20px,6vw,94px)}
 .studio-home{max-width:none;padding:0}
-.hero-zone { background: var(--ink); color: var(--paper); }
+.hero-zone { background: #FFF1E7; color: var(--ink); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
@@ -32,14 +32,14 @@ main{max-width:1600px;margin:auto;padding:0 clamp(20px,6vw,94px)}
 h1,h2,h3{font-family:var(--display);font-weight:360;letter-spacing:-.06em}
 h1{font-size:clamp(49px,6.2vw,106px);line-height:.98;margin:18px 0 24px}
 h1 em{font-weight:360}
-.hero-copy .label { color: rgb(255 255 255 / .8); }
+.hero-copy .label { color: var(--brand-blue); }
 .hero-copy h1 { margin-block: 13px 19px; font-size: clamp(43px, 6vw, 96px); text-wrap: balance; }
-.hero-copy>p:not(.label){max-width:42ch;color:var(--brand-tint);margin-bottom:24px}
+.hero-copy>p:not(.label){max-width:42ch;color:var(--muted);margin-bottom:24px}
 .hero-primary { background: var(--brand-sky); color: var(--paper); border-color: var(--brand-sky); }
-.hero-primary:hover { background: var(--paper); border-color: var(--paper); }
-.hero-secondary { color: var(--paper); border-color: var(--paper); }
-.hero-secondary:hover { background: var(--paper); color: var(--brand-blue); }
-.hero-zone a:focus-visible { outline-color: var(--paper); }
+.hero-primary:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+.hero-secondary { color: var(--ink); border-color: var(--ink); }
+.hero-secondary:hover { background: var(--ink); color: var(--paper); }
+.hero-zone a:focus-visible { outline-color: var(--ink); }
 .hero-photo { display: block; position: relative; min-height: 100%; text-decoration: none; }
 .hero-photo:focus-visible { outline-offset: -5px; }
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 10%}
@@ -523,7 +523,7 @@ figcaption span{color:var(--muted);text-align:right}
 .footer-social svg .fill{fill:currentColor;stroke:none}
 @media(max-width:520px){.footer-bottom{grid-template-columns:1fr auto;row-gap:12px}.footer-copy{grid-column:1/-1;grid-row:2;justify-self:start;text-align:left}}
 /* WAPWIT Drop band */
-.drop-band{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--ink);color:#fff;margin:clamp(24px,4vw,48px) 0;border-radius:8px;overflow:hidden}
+.drop-band{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--campaign);color:#fff;margin:clamp(24px,4vw,48px) 0;border-radius:8px;overflow:hidden}
 .drop-photo{display:block;min-height:320px}
 .drop-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .drop-copy{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px}
