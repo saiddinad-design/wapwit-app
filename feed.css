@@ -270,7 +270,7 @@
 .week-list .week-row{background:var(--paper);border:0!important;border-radius:var(--radius);box-shadow:var(--soft);padding:14px 16px;margin-bottom:10px}
 
 /* ===== Home v2 (approved design) ===== */
-.wapwit-app{--cream:#f4f0ea;--deep:#3D4785;--butter:#f3d97a;--wine:#6b1b2b;background:var(--cream)}
+.wapwit-app{--cream:#f4f0ea;--deep:#3D4785;--butter:#f3d97a;--wine:#BF1932;background:var(--cream)}
 .wapwit-app .app-bar{background:rgb(244 240 234/.94)}
 .h-top{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
 .h-avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.12);background:#fff;flex:none}
