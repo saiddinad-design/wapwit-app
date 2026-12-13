@@ -106,3 +106,4 @@
 #shop .filter-row{margin:0 0 14px}
 #shop .shop-note{max-width:70ch;margin:0 auto 32px;text-align:center;font-size:13px;line-height:1.55;color:var(--muted);text-wrap:balance}
 #shop .shop-note p{display:inline;margin:0;padding:0;border:0;background:none;font-size:inherit;max-width:none}
+#shop .shop-note p+p{margin-inline-start:.3em}
