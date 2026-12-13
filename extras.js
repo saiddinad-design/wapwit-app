@@ -1,5 +1,5 @@
-// Roadmap demo. Click counter and waitlist.
-// The counter only keeps clicks in this browser. Real counts need a small server (for example Supabase).
+// Click counter and waitlist.
+// Brand clicks are sent anonymously to Supabase (wapwit_click); the brands-page table shows only this browser's clicks.
 {
 const KEY='wapwit-clicks';
 const social=/(^|\.)(instagram|tiktok|youtube)\.com$/;
