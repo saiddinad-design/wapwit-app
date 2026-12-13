@@ -43,7 +43,7 @@ function renderFeed(){
   return '<article class="feed-post"><div class="post-byline"><img src="wapwit-icon.png" alt="" width="36" height="36"><div><strong>wapwit</strong><small>Sample look</small></div><span class="post-edit">'+(editFor(index)==='women'?'Women':'Men')+'</span></div>'+
   '<button class="post-image" data-look="'+index+'" aria-label="Open '+escapeHtml(entry.title)+'">'+outfitVisual(entry,true)+'</button>'+
   '<div class="post-copy"><div class="post-title"><h2>'+escapeHtml(entry.title)+'</h2><button class="post-save" data-feed-save="'+index+'" aria-pressed="'+saved+'">'+(saved?'Saved':'Save')+'</button></div>'+
-  '<p>'+escapeHtml(entry.description??edit?.description??'See the pieces in this look.')+'</p><div class="post-actions"><button class="button primary" data-match="'+index+'">Use my clothes</button><button class="button" data-look="'+index+'">View outfit</button></div></div></article>';
+  '<p>'+escapeHtml(entry.description??edit?.description??'See the pieces in this look.')+'</p><div class="post-actions"><button class="button primary" data-match="'+index+'">Copy from the street</button><button class="button" data-look="'+index+'">View outfit</button></div></div></article>';
  }).join('')+'</div>':'<p class="feed-empty">Save an outfit and it’ll show up here.</p>')+'</section>';
 }
 

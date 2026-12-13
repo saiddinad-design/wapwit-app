@@ -174,6 +174,12 @@ function seasonSwitch(){
 }
 function notify(message){clearTimeout(toastTimer);toast.textContent=message;toastTimer=setTimeout(()=>toast.textContent='',3500);}
 function save(){try{localStorage.setItem('wearcue',JSON.stringify(state));return true;}catch{notify('Browser storage is full. Changes last for this session.');return false;}}
+function weeklySummary(){
+ const kept=keptItems();if(!kept.length)return '';
+ const daysAgo=entry=>{if(!entry.lastWorn)return Infinity;const [y,m,d]=entry.lastWorn.split('-').map(Number);return Math.round((dateFor(0)-Date.UTC(y,m-1,d,12))/86400000);};
+ const week=kept.filter(e=>daysAgo(e)<7).length, idle=kept.filter(e=>daysAgo(e)>=60).length;
+ return '<section class="week-summary"><small>'+L('This week','Bu hafta')+'</small><p><b>'+L(week+' pieces worn',week+' parça giydin')+'</b> · '+L(idle+' pieces unworn for 60+ days',idle+' parça 60 gündür dolapta')+'</p>'+(idle?'<button class="button" data-page="closet">'+L('Sort them out','Ayıkla')+'</button>':'')+'</section>';
+}
 function openDialog(html){
  modal.classList.remove('fitting-room','quick-sheet');
  content.innerHTML=html;
@@ -216,7 +222,7 @@ function render(){
  if(page==='challenge'){renderChallenge();return;}
  if(page==='sort'){renderSort();return;}
  if(page==='week'){
-  app.innerHTML='<h1>Your week</h1><div class="week-shortcuts"><button class="button primary" data-page="looks">What to wear tomorrow</button><button class="button" data-page="saved">Saved outfits</button></div><ol class="week-list">'+Array.from({length:7},(_,i)=>weekRow(i+1)).join('')+'</ol>';return;
+  app.innerHTML='<h1>Your week</h1>'+weeklySummary()+'<div class="week-shortcuts"><button class="button primary" data-page="looks">What to wear tomorrow</button><button class="button" data-page="saved">Saved outfits</button></div><ol class="week-list">'+Array.from({length:7},(_,i)=>weekRow(i+1)).join('')+'</ol>';return;
  }
  if(page==='saved'){
   app.innerHTML='<div class="section-head"><h1>Saved outfits</h1></div><div class="grid">'+state.favorites.map(index=>'<article class="tile">'+outfitVisual(looks[index],true)+'<div><strong>'+looks[index].title+'</strong></div><button class="button" data-look="'+index+'">View outfit</button></article>').join('')+'</div>'+(!state.favorites.length?'<p class="muted">Save a look with the star and it’ll be here when you need it.</p>':'');return;
@@ -282,8 +288,10 @@ document.addEventListener('click',event=>{
   applyLook(index,[...newEdits,...edits].find(edit=>edit.look===index)?.title??looks[index].title);
   closetMatch=true;
   customIds=matches.map(entry=>entry.id);
-  if(matches.length<slots.length)notify('Some categories have no uploaded match yet.');
-  render();return;
+  render();
+  const missing=[...new Set(slots.filter(category=>!matches.some(entry=>entry.category===category)))];
+  if(missing.length)openDialog('<h2>'+L('Missing piece','Eksik parça')+'</h2><p>'+L('Your wardrobe has no match yet for: ','Dolabında henüz şunun karşılığı yok: ')+missing.map(c=>escapeHtml(categoryLabels[c])).join(', ')+'.</p><p class="muted">'+L('See similar pieces from brands on the site. You buy on the brand’s own site.','Markaların benzer parçalarına sitede bak. Satın alma markanın kendi sitesinde.')+'</p><a class="button primary" href="index.html#shop">'+L('See similar pieces','Benzer parçalara bak')+'</a>');
+  return;
  }
  if(d.season){seasonFilter=d.season;render();return;}
  if(handleExtraClick(d))return;

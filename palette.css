@@ -3,11 +3,12 @@
   --brand-blue-hover: #001c7d;
   --brand-sky: #87c9eb;
   --brand-tint: #edf3fd;
-  --ink: #050505;
-  --bg: #f7f8fb;
+  --ink: #111111;
+  --bg: #f2f2f0;
   --paper: #ffffff;
   --muted: #515864;
   --line: #d9dee8;
+  --signal: #c8102e;
 }
 
 .brand-strip {

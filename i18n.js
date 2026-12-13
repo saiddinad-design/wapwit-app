@@ -50,7 +50,7 @@ const trText={
  'A dark zip jacket and tapered bottoms with a lighter shoe.':'Koyu fermuarlı ceket, daralan paça alt ve açık renk bir ayakkabı.',
  // Outfit and week pages
  'No outfit picked yet':'Henüz kombin seçilmedi','Change outfit':'Kombini değiştir','Pick an outfit':'Kombin seç','Details':'Detaylar',
- 'Collection reference':'Koleksiyon referansı','Use my clothes':'Kendi kıyafetlerimle','Save inspiration':'İlham olarak kaydet','View outfit':'Kombini gör',
+ 'Collection reference':'Koleksiyon referansı','Use my clothes':'Kendi kıyafetlerimle','Copy from the street':'Sokaktan kopyala','Save inspiration':'İlham olarak kaydet','View outfit':'Kombini gör',
  'Your week':'Haftan','Saved outfits':'Kaydedilen kombinler','Save a look with the star and it’ll be here when you need it.':'Bir kombini yıldızla kaydet, ihtiyacın olduğunda burada olsun.',
  'What to wear tomorrow':'Yarın ne giysem?','See dinner outfit':'Akşam kombinini gör',
  'Your pieces are listed below. The photo shows the original look.':'Parçaların aşağıda. Fotoğraf orijinal kombini gösteriyor.',
