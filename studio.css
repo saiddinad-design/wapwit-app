@@ -543,4 +543,4 @@ h1,h2,h3{text-wrap:balance}
 .product{align-items:stretch}
 .product>div{display:flex;flex-direction:column;min-height:100%}
 .product .button{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
-@media(max-width:760px){.filter-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.filter-row::-webkit-scrollbar{display:none}.filter-row button{flex:none;white-space:nowrap}}
+@media(max-width:760px){.filter-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.filter-row::-webkit-scrollbar{display:none}.filter-row button{flex:none;white-space:nowrap}}
