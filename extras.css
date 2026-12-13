@@ -66,7 +66,7 @@
 .next-shoot p{color:#e7ebff;margin:6px auto;max-width:46ch}
 .next-shoot .next-shoot-place{font-weight:700;color:#fff}
 .next-shoot .button{background:#fff;color:var(--brand-blue)}
-.next-shoot .demo-note{color:#c9d2ff;margin-top:12px}
+.next-shoot .demo-note{color:#d6dfc4;margin-top:12px}
 .spot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
 .spot{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px}
 .spot h3{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem)}
