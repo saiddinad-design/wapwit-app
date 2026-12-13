@@ -1,8 +1,8 @@
 @import url('fonts.css');
-:root{--display:'Fraunces',Georgia,serif;--ui:'Nunito',Arial,sans-serif}
+:root{--display:'Newsreader',Georgia,serif;--ui:'Plus Jakarta Sans',Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 'Nunito',Arial,sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 'Plus Jakarta Sans',Arial,sans-serif}
 a{color:inherit;text-underline-offset:.24em}
 a:focus-visible,button:focus-visible{outline:2px solid var(--brand-blue);outline-offset:5px}
 img{max-width:100%;display:block}
@@ -18,7 +18,7 @@ nav a:hover{text-decoration:underline}
 .button-outline:hover{background:var(--brand-tint)}
 main{max-width:1600px;margin:auto;padding:0 clamp(20px,6vw,94px)}
 .studio-home{max-width:none;padding:0}
-.hero-zone { background: #FFF1E7; color: var(--ink); }
+.hero-zone { background: #EEF0E4; color: var(--ink); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
@@ -70,7 +70,7 @@ figcaption span{color:var(--muted);text-align:right}
 .studio-section .section-heading>h2,.studio-section .section-heading>h1{margin:0}
 .studio-section .section-heading>p{padding-bottom:3px}
 .filter-row{margin:16px 0 26px}
-.filter-row button{background:transparent;border:1px solid var(--line);border-radius:24px;padding:8px 13px;font:600 14px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+.filter-row button{background:transparent;border:1px solid var(--line);border-radius:24px;padding:8px 13px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
 .filter-row button[aria-pressed=true]{background:var(--brand-blue);color:var(--paper);border-color:var(--brand-blue)}
 .disclosure,.small-print{font-size:14px;color:var(--muted);max-width:76ch}
 .look-shop{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1fr);align-items:start;gap:clamp(18px,4vw,54px);border-bottom:1px solid var(--line);padding:0 0 27px;margin:0 0 28px}
