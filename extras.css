@@ -91,3 +91,5 @@
 .join-form .button{justify-content:center;min-height:48px}
 .join-note{min-height:1.4em;margin:10px auto 0;font-size:.9375rem;color:var(--brand-blue);font-weight:600}
 .footer-join{display:inline-flex;margin-top:8px;background:var(--brand-sky);color:var(--brand-blue)}
+
+.join-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
