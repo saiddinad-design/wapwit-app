@@ -402,3 +402,12 @@ html:has(.wapwit-app),body.wapwit-app{background:#f2f3f5}
 .week-row time{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand-blue)!important;font-weight:700;font-size:13px!important}
 .week-row h2{font-family:var(--app-heading)!important;font-weight:600!important;letter-spacing:-.02em!important;margin-top:8px!important}
 .feed-collections{scrollbar-width:none}.feed-collections::-webkit-scrollbar{display:none}
+
+/* Wardrobe filters: even, aligned */
+.wapwit-app .closet-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:720px;margin:12px auto}
+.wapwit-app .closet-filter .chip{width:100%;min-height:48px;padding:10px 8px;text-align:center;white-space:nowrap}
+.wapwit-app .closet-filter .chip:nth-child(3){grid-column:1/-1}
+.wapwit-app .closet-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;max-width:720px;margin:0 auto 16px}
+.wapwit-app .closet-search label{display:grid;gap:6px;margin:0;font-size:14px;line-height:1.2}
+.wapwit-app .closet-search input,.wapwit-app .closet-search select{width:100%;height:48px;min-height:48px;margin:0;border-radius:12px;box-sizing:border-box}
+.wapwit-app .closet-search .button{height:48px;min-height:48px;margin:0;padding:0 18px;border-radius:12px}

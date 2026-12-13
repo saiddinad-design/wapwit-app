@@ -50,7 +50,7 @@ function renderCloset(){
  const hasOwn=state.items.some(entry=>!menIds.has(entry.id)&&!womenIds.has(entry.id));
  app.innerHTML=homeTop()+
   (hasOwn?'':'<p class="muted sample-note">'+L('Sample pieces · add your own clothes and they’ll show up here.','Örnek parçalar · kendi kıyafetlerini ekleyince burada görünecek.')+'</p>')+
-  '<div class="chips"><button class="chip" data-filter="active" aria-pressed="'+!showingLetGo+'">'+L('In my wardrobe','Dolabımda')+' ('+keptItems().length+')</button><button class="chip" data-filter="sell" aria-pressed="'+showingLetGo+'">'+L('Let go','Elden çıkacaklar')+' ('+letGoItems().length+')</button>'+
+  '<div class="chips closet-filter"><button class="chip" data-filter="active" aria-pressed="'+!showingLetGo+'">'+L('In my wardrobe','Dolabımda')+' ('+keptItems().length+')</button><button class="chip" data-filter="sell" aria-pressed="'+showingLetGo+'">'+L('Let go','Elden çıkacaklar')+' ('+letGoItems().length+')</button>'+
   (closetCategory?'<button class="chip" data-closet-category="">'+categoryLabels[closetCategory]+' ×</button>':'')+'</div>'+
   (showingLetGo?'<p class="muted let-go-note">'+L('Pieces you’ve decided to sell, give away or pass on. They stay out of styling until you bring them back.','Satmaya, hediye etmeye ya da bağışlamaya karar verdiğin parçalar. Geri alana kadar kombinlere girmezler.')+'</p>':'')+
   '<form class="closet-search" id="closet-search"><label>'+L('Find a piece','Parça ara')+'<input name="query" type="search" value="'+escapeHtml(closetQuery)+'"></label><label>'+L('Category','Kategori')+'<select name="category"><option value="">'+L('All categories','Tüm kategoriler')+'</option>'+
