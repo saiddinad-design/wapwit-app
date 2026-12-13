@@ -19,20 +19,20 @@ function updateAppNavigation(){
 }
 
 const exploreFilms=[
- {title:'Suud Collection Event',place:'Nişantaşı',photo:'studio/portfolio/suud-collection-event.webp',url:'https://www.instagram.com/reel/DeZwfFtI2DV/'},
- {title:'What Istanbul Wore Last Night',place:'The Cube Pop-Up',photo:'studio/portfolio/the-cube-last-night.webp',url:'https://www.instagram.com/reel/Ddg1wftsSSF/'},
- {title:'Seen Together Vol. III',place:'Fashion and culture in Istanbul',photo:'studio/portfolio/seen-together-event.webp',url:'https://www.instagram.com/reel/DbI719RsFeN/'}
+ {title:'Suud Collection Event',place:'Nişantaşı',photo:'portfolio/suud-collection-event.webp',url:'https://www.instagram.com/reel/DeZwfFtI2DV/'},
+ {title:'What Istanbul Wore Last Night',place:'The Cube Pop-Up',photo:'portfolio/the-cube-last-night.webp',url:'https://www.instagram.com/reel/Ddg1wftsSSF/'},
+ {title:'Seen Together Vol. III',place:'Fashion and culture in Istanbul',photo:'portfolio/seen-together-event.webp',url:'https://www.instagram.com/reel/DbI719RsFeN/'}
 ];
 
 function renderFeed(){
  const posts=looks.map((entry,index)=>({entry,index}))
   .filter(({entry,index})=>!entry.season&&(feedFilter==='all'||(feedFilter==='saved'?state.favorites.includes(index):editFor(index)===feedFilter)))
   .sort((first,second)=>Number(Boolean(second.entry.edit))-Number(Boolean(first.entry.edit)));
- const battle='<a class="explore-battle" href="studio/index.html#battle"><div class="explore-battle-photos"><img src="midnight-cream.webp" alt="" loading="lazy"><span>VS</span><img src="warm-texture.webp" alt="" loading="lazy"></div><div><p class="explore-kicker">Fit Battle · Dinner in Karaköy</p><h2>Which would you wear?</h2><span class="explore-link">Vote now</span></div></a>';
- const films='<section class="explore-films" aria-labelledby="films-title"><div class="explore-section-head"><h2 id="films-title">From Istanbul</h2><a href="studio/index.html#event-films">All event films</a></div><div class="explore-film-row">'+exploreFilms.map(film=>
+ const battle='<a class="explore-battle" href="index.html#battle"><div class="explore-battle-photos"><img src="midnight-cream.webp" alt="" loading="lazy"><span>VS</span><img src="warm-texture.webp" alt="" loading="lazy"></div><div><p class="explore-kicker">Fit Battle · Dinner in Karaköy</p><h2>Which would you wear?</h2><span class="explore-link">Vote now</span></div></a>';
+ const films='<section class="explore-films" aria-labelledby="films-title"><div class="explore-section-head"><h2 id="films-title">From Istanbul</h2><a href="index.html#event-films">All event films</a></div><div class="explore-film-row">'+exploreFilms.map(film=>
   '<a class="explore-film" href="'+film.url+'" target="_blank" rel="noopener noreferrer"><img src="'+film.photo+'" alt="" loading="lazy"><strong>'+escapeHtml(film.title)+'</strong><small>'+escapeHtml(film.place)+'</small></a>'
  ).join('')+'</div></section>';
- app.innerHTML='<section class="feed-layout"><div class="feed-intro"><div class="feed-heading"><h1>Explore</h1><a href="studio/index.html#shop">Shop the Look</a></div>'+battle+'</div>'+films+
+ app.innerHTML='<section class="feed-layout"><div class="feed-intro"><div class="feed-heading"><h1>Explore</h1><a href="index.html#shop">Shop the Look</a></div>'+battle+'</div>'+films+
  '<div class="explore-section-head"><h2>Sample looks</h2></div><p class="muted sample-note">Illustrative outfits to try with your own clothes.</p>'+
  '<div class="feed-collections" aria-label="Filter sample looks">'+feedCollections.map(collection=>
   '<button data-feed-filter="'+collection.filter+'" aria-pressed="'+(collection.filter===feedFilter)+'"><img src="'+collection.photo+'" alt="" width="58" height="58"><span>'+collection.name+'</span></button>'

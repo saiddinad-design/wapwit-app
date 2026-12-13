@@ -7,7 +7,7 @@
   <title>Account — WAPWIT</title>
   <link rel="icon" href="../wapwit-icon.png" type="image/png">
   <link rel="stylesheet" href="../palette.css">
-  <link rel="stylesheet" href="../studio/studio.css">
+  <link rel="stylesheet" href="../studio.css">
   <style>
     body.account-page{min-height:100vh;margin:0;background:var(--brand-tint);overflow-x:hidden;position:relative}
     .account-page::before,.account-page::after{content:"";position:fixed;z-index:0;width:min(34vw,420px);height:140vh;border-radius:999px;filter:blur(38px);opacity:.55;transform:rotate(28deg);pointer-events:none}
@@ -58,8 +58,8 @@
 <body class="account-page">
   <header class="account-top">
     <div class="lang-switch" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" aria-pressed="true">TR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-    <a class="wordmark" href="../studio/index.html" aria-label="WAPWIT home"><img src="../wapwit-wordmark.png" alt="WAPWIT" width="126" height="24"></a>
-    <a class="open-app" href="../index.html">Open the app</a>
+    <a class="wordmark" href="../index.html" aria-label="WAPWIT home"><img src="../wapwit-wordmark.png" alt="WAPWIT" width="126" height="24"></a>
+    <a class="open-app" href="../app.html">Open the app</a>
   </header>
   <main class="auth-wrap">
     <section class="auth-card" aria-labelledby="auth-title">
@@ -92,10 +92,10 @@
         <span class="store-badge"><small>Coming soon</small><strong>App Store</strong></span>
         <span class="store-badge"><small>Coming soon</small><strong>Google Play</strong></span>
       </div>
-      <a class="try-web" href="../index.html">Try it on the web now →</a>
+      <a class="try-web" href="../app.html">Try it on the web now →</a>
     </section>
   </main>
-<script src="../i18n.js"></script><script src="../studio/i18n-studio.js"></script>
+<script src="../i18n.js"></script><script src="../i18n-studio.js"></script>
 <script>
 // Prototype only: accounts open in Phase 3. Nothing typed here is stored or sent.
 const form=document.querySelector('#auth-form');
@@ -103,7 +103,7 @@ const note=document.querySelector('#auth-note');
 const submit=document.querySelector('[data-submit]');
 let mode='signin';
 const soonText=()=>wapwitLang==='tr'?'Hesaplar çok yakında açılıyor. Şimdilik dolabını bu cihazda kullanabilirsin.':'Accounts are opening soon. For now you can use your wardrobe on this device.';
-function showSoon(){note.innerHTML='';note.append(soonText()+' ');const link=document.createElement('a');link.href='../index.html';link.textContent=wapwitLang==='tr'?'Dolabı aç':'Open the wardrobe';note.append(link);}
+function showSoon(){note.innerHTML='';note.append(soonText()+' ');const link=document.createElement('a');link.href='../app.html';link.textContent=wapwitLang==='tr'?'Dolabı aç':'Open the wardrobe';note.append(link);}
 function check(){submit.disabled=!(form.email.value.includes('@')&&form.password.value.length>=6&&(mode==='signin'||form.name.value.trim()));}
 form.addEventListener('input',check);
 form.addEventListener('submit',event=>{event.preventDefault();form.password.value='';check();showSoon();});

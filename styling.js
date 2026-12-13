@@ -57,7 +57,7 @@ function renderStylingPage(){
     ? '<figure class="board-inspiration">'+outfitVisual(looks[outfit.lookIndex],true)+'<figcaption>'+escapeHtml(looks[outfit.lookIndex].title)+'</figcaption></figure>'
     : '<div class="board-look">'+outfit.ids.map(item).filter(Boolean).map(stylingPiece).join('')+'</div>').join('');
    return '<article><h3>'+escapeHtml(board.name)+'</h3>'+(tiles||'<p class="muted">No looks saved yet.</p>')+'</article>';
-  }).join('')+'</div>')+'<p><a href="studio/index.html#battle">See Fit Battle on the WAPWIT website</a></p>';
+  }).join('')+'</div>')+'<p><a href="index.html#battle">See Fit Battle on the WAPWIT website</a></p>';
   return;
  }
  const controls='<div class="styling-controls"><div class="edit-switch" aria-label="Wardrobe source"><button data-styling-source="sample" aria-pressed="'+(wardrobeSource==='sample')+'">Sample wardrobe</button><button data-styling-source="mine" aria-pressed="'+(wardrobeSource==='mine')+'">My wardrobe</button></div><button class="button" data-styling-upload>Add a piece</button></div>';

@@ -223,9 +223,9 @@ renderFeed=function(){
  const filters=[['all',L('All','Tümü')],['women',L('Women','Kadın')],['men',L('Men','Erkek')],['saved',L('Saved','Kayıtlı')]];
  const bookmark='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>';
  app.innerHTML='<section class="x-explore">'+
- '<div class="x-ex-head"><h1>'+L('Explore','Keşfet')+'</h1><a class="x-ex-pill" href="studio/index.html#shop">Shop the Look</a></div>'+
- '<a class="x-battle" href="studio/index.html#battle"><div class="x-battle-pics"><img src="midnight-cream.webp" alt="" loading="lazy"><span>VS</span><img src="warm-texture.webp" alt="" loading="lazy"></div><div class="x-battle-copy"><small>'+L('Fit Battle · Dinner in Karaköy','Kombin Düellosu · Karaköy’de akşam yemeği')+'</small><h2>'+L('Which would you wear?','Sen hangisini giyerdin?')+'</h2><span>'+L('Vote now','Oy ver')+' →</span></div></a>'+
- '<div class="x-ex-sec"><h2>'+L('From Istanbul','İstanbul’dan')+'</h2><a href="studio/index.html#event-films">'+L('All films','Tüm filmler')+' →</a></div>'+
+ '<div class="x-ex-head"><h1>'+L('Explore','Keşfet')+'</h1><a class="x-ex-pill" href="index.html#shop">Shop the Look</a></div>'+
+ '<a class="x-battle" href="index.html#battle"><div class="x-battle-pics"><img src="midnight-cream.webp" alt="" loading="lazy"><span>VS</span><img src="warm-texture.webp" alt="" loading="lazy"></div><div class="x-battle-copy"><small>'+L('Fit Battle · Dinner in Karaköy','Kombin Düellosu · Karaköy’de akşam yemeği')+'</small><h2>'+L('Which would you wear?','Sen hangisini giyerdin?')+'</h2><span>'+L('Vote now','Oy ver')+' →</span></div></a>'+
+ '<div class="x-ex-sec"><h2>'+L('From Istanbul','İstanbul’dan')+'</h2><a href="index.html#event-films">'+L('All films','Tüm filmler')+' →</a></div>'+
  '<div class="x-films">'+exploreFilms.map(f=>'<a href="'+f.url+'" target="_blank" rel="noopener noreferrer"><img src="'+f.photo+'" alt="" loading="lazy"><strong>'+escapeHtml(t(f.title))+'</strong><small>'+escapeHtml(t(f.place))+'</small></a>').join('')+'</div>'+
  '<div class="x-ex-sec"><h2>'+L('Sample looks','Örnek kombinler')+'</h2></div><p class="x-ex-note">'+L('Try them with your own clothes.','Kendi kıyafetlerinle dene.')+'</p>'+
  '<div class="x-seg" role="group" aria-label="'+L('Filter looks','Kombinleri filtrele')+'">'+filters.map(([k,label])=>'<button data-feed-filter="'+k+'" aria-pressed="'+(feedFilter===k)+'">'+label+'</button>').join('')+'</div>'+
