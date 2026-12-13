@@ -86,7 +86,7 @@
 .post-byline strong,.post-byline small{display:block;line-height:1.15}
 .post-byline small{color:var(--muted);font-size:13px;margin-top:3px}
 .post-edit{margin-left:auto;font-size:13px;color:var(--muted)}
-.post-image{display:block;border:0;padding:0;width:100%;background:#dcd4c6}
+.post-image{display:block;border:0;padding:0;width:100%;background:#d9ded0}
 .post-image:focus-visible{outline-offset:-5px}
 .post-image img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover}
 .post-copy{padding:12px}
@@ -282,7 +282,7 @@
 .h-month h2{font-family:var(--app-heading);font-size:18px;font-weight:600}
 .h-month span{font-size:13px;color:var(--muted)}
 .h-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
-.wk-day{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-radius:999px;border:1px solid #e3ddd3;background:#fff;font-size:11px;color:var(--muted)}
+.wk-day{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-radius:999px;border:1px solid #e1e5d6;background:#fff;font-size:11px;color:var(--muted)}
 .wk-day b{font-family:var(--app-heading);font-size:17px;color:var(--ink);font-weight:500}
 .wk-day i{width:5px;height:5px;border-radius:50%}
 .wk-day.dot i{background:var(--brand-blue)}
@@ -351,11 +351,11 @@
 .h-top,.h-month,.h-week,.h-bento,.h-today,.h-head,.h-cats{max-width:720px;margin-inline:auto}.h-today{height:min(460px,105vw)}
 .wapwit-app .app-dock button.dock-create .dock-mark{padding:0!important;border-radius:0;box-shadow:none}
 /* ===== Stil odası in the home v2 language ===== */
-.styling-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:16px 0;border:1px solid #e3ddd3;border-bottom:1px solid #e3ddd3;border-radius:999px;background:#fff}
+.styling-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:16px 0;border:1px solid #e1e5d6;border-bottom:1px solid #e1e5d6;border-radius:999px;background:#fff}
 .styling-tabs button{border:0!important;border-radius:999px;min-height:42px;font-weight:700;color:var(--muted)}
 .styling-tabs button[aria-pressed=true]{background:var(--brand-blue);color:#fff}
 .styling-controls{gap:10px}
-.styling-controls .button,.styling-actions .button{border-radius:999px;min-height:46px;padding:10px 20px;font-weight:700;border-color:#e3ddd3}
+.styling-controls .button,.styling-actions .button{border-radius:999px;min-height:46px;padding:10px 20px;font-weight:700;border-color:#e1e5d6}
 .styling-controls .button.primary,.styling-actions .button.primary{box-shadow:0 8px 18px rgb(86 112 45/.22)}
 .styling-rail{border-top:0;padding-top:4px;margin:20px 0 6px}
 .styling-rail h2{font-family:var(--app-heading);font-size:20px;font-weight:600;margin-bottom:10px}
