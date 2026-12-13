@@ -2,6 +2,8 @@
   --brand-blue: #00249c;
   --brand-blue-hover: #001c7d;
   --brand-sky: #87c9eb;
+  --brand-wine: #6b1b2b;
+  --brand-wine-hover: #561421;
   --brand-tint: #edf3fd;
   --ink: #111111;
   --bg: #f2f2f0;
@@ -41,8 +43,8 @@
   padding: 5px 15px;
   border: 0;
   border-radius: 4px;
-  background: var(--brand-sky);
-  color: var(--ink);
+  background: var(--brand-wine);
+  color: var(--paper);
   font: inherit;
   text-align: center;
   text-decoration: none;

@@ -61,7 +61,7 @@
 .filter-row{justify-content:center}
 /* City Diaries: where to go this week + next shoot (13 Dec 2026) */
 .next-shoot{max-width:720px;margin:0 auto 28px;padding:clamp(20px,4vw,36px);border-radius:8px;background:var(--brand-blue);color:#fff;text-align:center}
-.next-shoot .label{color:var(--brand-sky)}
+.next-shoot .label{color:rgb(255 255 255/.75)}
 .next-shoot h3{color:#fff;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1;margin:6px 0}
 .next-shoot p{color:#e7ebff;margin:6px auto;max-width:46ch}
 .next-shoot .next-shoot-place{font-weight:700;color:#fff}
@@ -90,6 +90,6 @@
 .join-consent input{margin-top:3px;width:18px;height:18px;flex:none}
 .join-form .button{justify-content:center;min-height:48px}
 .join-note{min-height:1.4em;margin:10px auto 0;font-size:.9375rem;color:var(--brand-blue);font-weight:600}
-.footer-join{display:inline-flex;margin-top:8px;background:var(--brand-sky);color:var(--brand-blue)}
+.footer-join{display:inline-flex;margin-top:8px;background:var(--brand-wine);color:#fff;border-color:var(--brand-wine)}
 
 .join-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
