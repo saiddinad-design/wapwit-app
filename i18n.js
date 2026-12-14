@@ -169,7 +169,28 @@ const i18nObserver=new MutationObserver(records=>{
   else record.addedNodes.forEach(translateTree);
  }
 });
-const englishTitle=document.title;
+// Pages written in Turkish (i18n-src.js loaded): remember each node's English so the EN switch still works.
+const enSrc=typeof enFromTr==='undefined'?null:enFromTr;
+function adoptSource(root){
+ if(!enSrc||!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+ let node;
+ while((node=walker.nextNode())){
+  if(node.nodeType===3){
+   if(node.__tr!==undefined)continue;
+   const core=node.data.trim();const en=core&&enSrc[core];
+   if(en){node.__tr=node.data;node.__en=node.data.replace(core,en);}
+  }else{
+   for(const attr of trAttrs){
+    if(!node.hasAttribute(attr)||(node.__i18n&&node.__i18n[attr]))continue;
+    const value=node.getAttribute(attr);const en=enSrc[value.trim()];
+    if(en){node.__i18n=node.__i18n||{};node.__i18n[attr]={en,tr:value};}
+   }
+  }
+ }
+}
+const englishTitle=(enSrc&&enSrc[document.title.trim()])||document.title;
+if(enSrc&&document.body){adoptSource(document.body);if(wapwitLang==='en')restoreEnglish();}
 function syncSwitch(){
  document.title=wapwitLang==='tr'?(trText[englishTitle]||englishTitle):englishTitle;
  document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===wapwitLang)));
@@ -185,6 +206,7 @@ function setLanguage(next){
  if(next==='tr')translateTree(document.body);
 }
 document.addEventListener('DOMContentLoaded',()=>{
+ if(enSrc){adoptSource(document.body);if(wapwitLang==='en')restoreEnglish();}
  syncSwitch();
  if(wapwitLang==='tr')translateTree(document.body);
  i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:trAttrs});
