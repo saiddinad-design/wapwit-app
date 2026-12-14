@@ -179,7 +179,11 @@ function adoptSource(root){
   if(node.nodeType===3){
    if(node.__tr!==undefined)continue;
    const core=node.data.trim();const en=core&&enSrc[core];
-   if(en){node.__tr=node.data;node.__en=node.data.replace(core,en);}
+   if(!en)continue;
+   const exact=enSrc.__exact&&enSrc.__exact[node.data];
+   const pin=node.parentElement&&node.parentElement.getAttribute('data-i18n-en');
+   node.__tr=node.data;
+   node.__en=exact||node.data.replace(core,pin||en);
   }else{
    for(const attr of trAttrs){
     if(!node.hasAttribute(attr)||(node.__i18n&&node.__i18n[attr]))continue;
