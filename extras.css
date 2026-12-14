@@ -122,3 +122,4 @@
 #journal #next-shoot .ns-time::before{content:" · "}
 @media(max-width:600px){#journal #next-shoot h3 span{display:block}#journal #next-shoot .ns-time::before{content:none}}
 #journal .spot .spot-wear{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--brand-blue);margin:6px 0 2px}
+#shop .shop-affiliate-line{margin:28px auto 0;text-align:center;font-size:12px;color:var(--muted);max-width:none;padding:0;border:0;background:none}

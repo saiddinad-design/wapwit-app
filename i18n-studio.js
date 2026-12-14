@@ -35,7 +35,7 @@ Object.assign(trText,{
  'Explore men’s looks':'Erkek kombinlerini keşfet','Start with a full outfit. Borrow the styling idea and shop a piece from the retailer if you need it.':'Önce kombinin tamamına bak. Stil fikrini al, ihtiyacın olursa parçayı satıcıdan satın al.',
  'Some cards show styling references. Cards with a listed price show the retailer’s product photo. Listed prices were checked on 5 December 2026. Check the retailer for current prices and availability.':'Bazı kartlar stil referansı gösteriyor. Fiyatı yazan kartlarda satıcının ürün fotoğrafı var. Fiyatlar 5 Aralık 2026’da kontrol edildi. Güncel fiyat ve stok için satıcıya bak.',
  'WAPWIT may earn a commission on eligible affiliate links.':'WAPWIT, uygun affiliate linklerden komisyon kazanabilir.','The links shown here are retailer links.':'Buradaki linkler satıcı linkleridir.',
- 'Some links are affiliate links.':'Bazı linkler affiliate linktir.','Filter products':'Ürünleri süz',
+ 'Some links are affiliate links.':'Bazı linkler iş birliği linkidir.','Filter products':'Ürünleri süz',
  'All':'Tümü','Tops':'Üstler','Pants':'Pantolon','Shoes':'Ayakkabı','Bags':'Çantalar','Accessories':'Aksesuar','Local Brands':'Yerel markalar','Designer Finds':'Tasarımcı parçaları',
  'A deep burgundy slip dress, black accents and one piece of silver.':'Koyu bordo saten elbise, siyah detaylar ve tek bir gümüş parça.',
  'Satin slip dresses':'Saten slip elbiseler','See retailer for price':'Fiyat için satıcıya bak','Black shoulder bags':'Siyah omuz çantaları','retailer price':'satıcı fiyatı','· retailer price':'· satıcı fiyatı',
