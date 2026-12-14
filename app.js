@@ -345,3 +345,11 @@ else if(location.hash==='#week')page='week';
 else if(location.hash==='#closet')page='closet';
 else if(!state.started)page='welcome';
 render();
+// In the home-screen app, open the website in Safari so it never bounces back into the app.
+(function(){
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+ var link=document.querySelector('.site-link');
+ if(!link)return;
+ link.href='https://wapwit.com/?site=1';
+ if(standalone){link.target='_blank';link.rel='noopener';}
+})();
