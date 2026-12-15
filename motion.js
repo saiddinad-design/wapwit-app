@@ -22,9 +22,10 @@
  }
  function countUp(node,from,to,pre,post){
   busy.add(node);
-  const dur=Math.min(900,380+Math.abs(to-from)*40),start=performance.now();
+  const dur=Math.min(900,380+Math.abs(to-from)*40);let start=null;
   const step=now=>{
-   const p=Math.min(1,(now-start)/dur);
+   if(start===null)start=now;
+   const p=Math.max(0,Math.min(1,(now-start)/dur));
    node.nodeValue=pre+Math.round(from+(to-from)*ease(p))+post;
    if(p<1&&node.isConnected)requestAnimationFrame(step);else{node.nodeValue=pre+to+post;busy.delete(node);}
   };
