@@ -30,3 +30,5 @@ h3{font-weight:700!important;letter-spacing:-.02em!important;line-height:1.1}
 /* bej/gri kutu paneller kalktı: düz beyaz, üstte ince siyah çizgi */
 .wardrobe-preview,.fit-battle{background:#fff!important;border-radius:0!important;box-shadow:none!important;border-top:2px solid var(--ink)}
 .battle-card{background:#fff!important}
+.mini-end{display:flex;align-items:center;gap:10px}
+.lang-switch,.stat,.mini .card,.pill{border-radius:0!important}
