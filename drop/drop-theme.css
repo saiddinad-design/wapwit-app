@@ -1,0 +1,12 @@
+/* Drop 01: same look as the site (black, white, red accent, square corners). */
+.top,.top *,.intro button,.enter,.clock>div,.panel,.panel *,.sheet,.sheet *,.code *,.votes button,.tag,.help,.hint{border-radius:0!important}
+.top{border-bottom:2px solid #000}
+.top .tag{border:1px solid rgba(255,255,255,.6)}
+.top button{background:#fff;color:#0a0a0a;text-transform:uppercase;letter-spacing:.04em;font-size:12px!important}
+.enter{text-transform:uppercase;letter-spacing:.04em;background:#d0121f!important;color:#fff!important}
+.intro h1{letter-spacing:-.035em}
+.clock>div{border:0}
+.clock b{color:#0a0a0a!important}
+.code a{background:#d0121f!important}
+.votes button[aria-pressed=true]{background:#d0121f!important}
+.sheet li button span{border-radius:0!important;background:#d0121f!important}

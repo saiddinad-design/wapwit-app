@@ -200,3 +200,8 @@ dialog:has(.add-form){width:min(780px,calc(100% - 24px))!important;max-width:non
 .closet-search .button{height:46px;min-height:46px;border-radius:0!important;background:var(--ink)!important;color:#fff!important;text-transform:uppercase;font-family:var(--app-heading);font-size:13px;padding:0 20px}
 @media(max-width:600px){.closet-search{grid-template-columns:1fr 1fr}.closet-search .button{grid-column:1/-1}}
 .wapwit-app .closet-search .button,.wapwit-app #app>.grid .tile-actions .button,.wapwit-app .add-form>.button{border-radius:0!important}
+/* İstatistik, 30 gün, ana sayfa kartları: köşeli */
+.x-hero,.x-card,.x-block,.x-bar,.x-stack,.x-chal,.x-chal-hero,.x-steps,.h-streak,.h-tile,.h-tile img,.portrait,.chip,.h-pill,.x-back,.h-stats{border-radius:0!important}
+.x-card,.x-block,.x-steps,.x-chal,.x-chal-hero{border:1px solid var(--ink)!important;box-shadow:none!important}
+.x-hero .button,.x-chal-hero .button,#app .button.primary{border-radius:0!important}
+#app button,#app .button,#app a.pill{border-radius:0!important}.h-week .wk-day{border:1px solid var(--line)}.h-week .wk-day.on{border-color:var(--ink)}.x-steps li>span:first-child,.x-steps b:first-child{border-radius:0!important}

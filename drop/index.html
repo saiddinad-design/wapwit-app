@@ -4,18 +4,18 @@
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>WAPWIT Drop 01</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../site-theme-sokak-fonts.css?v=1218b"><link rel="stylesheet" href="drop-theme.css?v=1218a">
 <style>
 /* VOICE: a calm Istanbul pop-up you can walk around freely, like being there.
    IDEA: a 3D warehouse; look anywhere by dragging, tap the floor to walk, tap a stand to step in.
    PICTURE: the hall itself, walnut and white Japanese-shop stands on polished concrete, WAPWIT navy signs.
-   COLOUR and TYPE: navy #56702D, walnut #5a3a22, white, concrete grey; Jost names, Figtree text.
+   COLOUR and TYPE: black #0a0a0a, red #d0121f accent, walnut #5a3a22, white, concrete grey; Inter Tight names, Instrument Sans text.
    LAYOUT: full-screen scene, slim navy bar on top, one white card for the stand you are in. */
-:root{--navy:#56702D;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5}
+:root{--navy:#0a0a0a;--ink:#14171f;--mute:#5b6270;--line:#e4e7ec;--bg:#f2f3f5}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#d8d6d2;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#d8d6d2;color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;touch-action:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}
 #view.drag{cursor:grabbing}
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);background:var(--navy)}
 .top img{height:16px;width:auto;display:block}
-.top .tag{font:700 13px/1 Jost,sans-serif;color:#fff;padding:6px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;white-space:nowrap}
+.top .tag{font:700 13px/1 "Inter Tight",sans-serif;color:#fff;padding:6px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;white-space:nowrap}
 .top .where{margin-left:auto;font-size:14px;color:rgba(255,255,255,.85);white-space:nowrap}
 .top button{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
 @media(max-width:600px){.top .where{display:none}.top .list{margin-left:auto}}
@@ -44,17 +44,17 @@ button{font:inherit;cursor:pointer}
 <p class="help" id="help">Sürükle: etrafa bak · Yere dokun: yürü · Standa dokun: içeri gir</p>
 
 <style>
-.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,rgba(0,20,90,.35),rgba(0,20,90,.7));color:#fff;text-align:center;transition:opacity .4s}
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.72));color:#fff;text-align:center;transition:opacity .4s}
 .intro.gone{opacity:0;pointer-events:none}
 .intro .in{max-width:640px}
 .intro .sample{display:inline-block;margin-bottom:12px;font-size:13px;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px}
-.intro h1{font:800 clamp(40px,8vw,84px)/1 Jost,sans-serif;margin:0 0 12px;text-wrap:balance}
+.intro h1{font:800 clamp(40px,8vw,84px)/1 "Inter Tight",sans-serif;margin:0 0 12px;text-wrap:balance}
 .intro p{margin:0 auto 18px;font-size:clamp(16px,2vw,19px);max-width:32em}
 .clock{display:inline-flex;gap:8px;margin-bottom:22px}
 .clock div{background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;min-width:68px}
-.clock b{display:block;font:700 26px/1 Jost,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.clock b{display:block;font:700 26px/1 "Inter Tight",sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
 .clock span{font-size:12px;color:var(--mute)}
-.enter{display:block;margin:0 auto;border:0;background:#fff;color:var(--navy);font:700 18px/1 Jost,sans-serif;padding:16px 30px;border-radius:999px;min-height:52px}
+.enter{display:block;margin:0 auto;border:0;background:#fff;color:var(--navy);font:700 18px/1 "Inter Tight",sans-serif;padding:16px 30px;border-radius:999px;min-height:52px}
 .loading{margin-top:12px;font-size:14px;opacity:.85;min-height:21px}
 </style>
 <section class="intro" id="intro">
@@ -74,7 +74,7 @@ button{font:inherit;cursor:pointer}
 .panel .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);font-size:16px}
 .panel .meta{font-size:13px;color:var(--mute);padding-right:44px}
 .panel .meta b{color:var(--navy)}
-.panel h2{font:700 26px/1.1 Jost,sans-serif;margin:6px 0 4px}
+.panel h2{font:700 26px/1.1 "Inter Tight",sans-serif;margin:6px 0 4px}
 .panel .about{margin:0 0 12px;font-size:15px;color:var(--mute)}
 .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .prods figure{margin:0}
@@ -96,14 +96,14 @@ button{font:inherit;cursor:pointer}
 .sheet{background:#fff;width:min(560px,100%);max-height:84vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 24px}
 @media(min-width:700px){.dlg{align-items:center}.sheet{border-radius:24px}}
 .sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.sheet h2{font:700 22px/1 Jost,sans-serif;margin:0}
+.sheet h2{font:700 22px/1 "Inter Tight",sans-serif;margin:0}
 .sheet .x{border:0;background:var(--bg);width:44px;height:44px;border-radius:50%;font-size:18px}
 .sheet ol{list-style:none;margin:0;padding:0}
 .sheet li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:56px}
-.sheet li button span{font:600 13px/1 Jost;color:#fff;background:var(--navy);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sheet li button span{font:600 13px/1 "Inter Tight";color:#fff;background:var(--navy);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
 .sheet li button em{margin-left:auto;font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
 .votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.votes button{background:var(--bg);border:2px solid transparent;border-radius:14px;padding:10px 6px;min-height:50px;font:600 15px/1.2 Jost,sans-serif}
+.votes button{background:var(--bg);border:2px solid transparent;border-radius:14px;padding:10px 6px;min-height:50px;font:600 15px/1.2 "Inter Tight",sans-serif}
 .votes button[aria-pressed=true]{background:var(--navy);color:#fff}
 .voted{min-height:22px;margin:12px 0 0;font-size:15px;color:var(--mute)}
 </style>
@@ -120,6 +120,8 @@ button{font:inherit;cursor:pointer}
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
+try{await Promise.race([Promise.all([document.fonts.load('700 80px "Inter Tight"'),document.fonts.load('800 80px "Inter Tight"'),document.fonts.load('500 30px "Instrument Sans"')]),new Promise(r=>setTimeout(r,1500))]);}catch{}
+
 import * as THREE from 'three';
 {
 const $=id=>document.getElementById(id);
@@ -165,8 +167,8 @@ const brick=ctex(1024,1024,(g,w,h)=>{g.fillStyle='#dcd8d2';g.fillRect(0,0,w,h);c
     if(rnd()<.03){g.fillStyle=`rgba(150,80,55,${.12+rnd()*.18})`;g.fillRect(x+4+rnd()*60,y+4,30+rnd()*60,bh-8)}}},5,2);
 const walnut=ctex(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#5b3a22');gr.addColorStop(.5,'#6a4429');gr.addColorStop(1,'#56361f');g.fillStyle=gr;g.fillRect(0,0,w,h);
   for(let i=0;i<260;i++){g.strokeStyle=`rgba(${30+rnd()*30|0},${18+rnd()*15|0},8,${.15+rnd()*.25})`;g.lineWidth=rnd()*2.4+.4;g.beginPath();let y=rnd()*h;g.moveTo(0,y);for(let x=0;x<=w;x+=32){y+=(rnd()-.5)*5;g.lineTo(x,y)}g.stroke()}},1,1);
-function textTex(lines,{w=1024,h=170,bg='#56702D',fg='#fff',size=86,sub=34}={}){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
-  g.font=`700 ${size}px Jost, Figtree, sans-serif`;g.fillText(lines[0],w/2,lines[1]?h*.42:h/2);if(lines[1]){g.globalAlpha=.8;g.font=`500 ${sub}px Figtree, sans-serif`;g.fillText(lines[1],w/2,h*.8)}})}
+function textTex(lines,{w=1024,h=170,bg='#0a0a0a',fg='#fff',size=86,sub=34}={}){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+  g.font=`700 ${size}px "Inter Tight", sans-serif`;g.fillText(lines[0],w/2,lines[1]?h*.42:h/2);if(lines[1]){g.globalAlpha=.8;g.font=`500 ${sub}px "Instrument Sans", sans-serif`;g.fillText(lines[1],w/2,h*.8)}})}
 
 /* ---------- materials ---------- */
 const M={
@@ -176,10 +178,10 @@ const M={
  lit:new THREE.MeshStandardMaterial({color:0xf8f3ea,roughness:.9,emissive:0xfff1dc,emissiveIntensity:.12}),
  walnut:new THREE.MeshStandardMaterial({map:walnut,roughness:.6}),
  steel:new THREE.MeshStandardMaterial({color:0x1b1d21,roughness:.5,metalness:.6}),
- navy:new THREE.MeshStandardMaterial({color:0x00249c,roughness:.7}),
+ navy:new THREE.MeshStandardMaterial({color:0xd0121f,roughness:.7}),
  sky:new THREE.MeshBasicMaterial({color:0xf4f7fb}),
  glow:new THREE.MeshBasicMaterial({color:0xfff2d6}),
- ring:new THREE.MeshBasicMaterial({color:0x00249c,transparent:true,opacity:.55,depthWrite:false})
+ ring:new THREE.MeshBasicMaterial({color:0xd0121f,transparent:true,opacity:.55,depthWrite:false})
 };
 const box=(w,h,d,m,x,y,z,parent=scene,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o};
 
