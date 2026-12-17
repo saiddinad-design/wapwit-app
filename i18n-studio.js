@@ -105,4 +105,5 @@ trPatterns.push(
  [/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,(m)=>m[1]+' '+({January:'Ocak',February:'Şubat',March:'Mart',April:'Nisan',May:'Mayıs',June:'Haziran',July:'Temmuz',August:'Ağustos',September:'Eylül',October:'Ekim',November:'Kasım',December:'Aralık'})[m[2]]+' '+m[3]],
  [/^You picked (.+)\.( This browser did not save your vote\.)?$/,(m)=>'Seçimin: '+(trOne(m[1])||m[1])+'.'+(m[2]?' Bu tarayıcı oyunu kaydedemedi.':'')]
 );
+for(const extra of [typeof shopEn!=='undefined'?shopEn:null])if(extra)for(const k in extra)if(!(extra[k] in trText))trText[extra[k]]=k;
 if(typeof pagesEn!=='undefined')for(const k in pagesEn)if(!(pagesEn[k] in trText))trText[pagesEn[k]]=k;
