@@ -150,3 +150,53 @@ html{background:#fff!important}
 .sort-room>.link-button:hover{background:var(--ink);color:#fff}
 .sort-hint{font-size:12px!important;color:var(--muted)}
 @media(min-width:900px){.sort-room{grid-template-areas:"head head" "stage ." "stage actions" "stage stop" "stage hint" "stage ."!important}.sort-room>.link-button{justify-self:stretch!important;margin-top:0}.sort-hint{text-align:center!important}}
+/* Parça ekle formu */
+#modal,dialog{border-radius:0!important}
+.add-form{display:grid;gap:12px}
+.add-form label{display:grid;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.add-form input:not([type=file]),.add-form select{height:48px;border:1px solid var(--ink)!important;border-radius:0!important;padding:0 12px;font:400 16px var(--app-sans,inherit);text-transform:none;letter-spacing:0;background:#fff}
+.add-photo{position:relative;cursor:pointer}
+.add-photo input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.add-photo-box{position:relative;display:grid;place-items:center;align-content:center;gap:6px;min-height:200px;border:1px dashed var(--ink);background:#fafafa;text-align:center;text-transform:none;letter-spacing:0;overflow:hidden}
+.add-photo:hover .add-photo-box,.add-photo:focus-within .add-photo-box{background:#f0f0f0;border-style:solid}
+.add-photo-plus{display:grid;place-items:center;width:48px;height:48px;background:#D0121F;color:#fff;font:300 30px/1 var(--app-heading)}
+.add-photo-text{font:800 16px/1.2 var(--app-heading)}
+.add-photo-box small{font-weight:400;color:var(--muted);font-size:13px}
+.add-photo-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.add-photo.has-photo .add-photo-plus,.add-photo.has-photo .add-photo-text,.add-photo.has-photo small{visibility:hidden}
+.add-form>.button{width:100%;min-height:52px;border-radius:0!important;text-transform:uppercase;font-family:var(--app-heading);letter-spacing:.03em}
+@media(min-width:700px){
+ .add-form{grid-template-columns:240px 1fr 1fr;column-gap:16px;align-items:start}
+ .add-form>.add-photo{grid-column:1;grid-row:1/span 3;align-self:stretch}
+ .add-form>.add-photo .add-photo-box{min-height:100%;height:100%}
+ .add-form>label:not(.add-photo):nth-of-type(2){grid-column:2/-1}
+ .add-form>.button{grid-column:1/-1}
+}
+dialog:has(.add-form){width:min(780px,calc(100% - 24px))!important;max-width:none!important}
+/* Dolabım sayfası */
+.h-today .h-copy{background:rgb(10 10 10/.78)!important;border-radius:0!important}
+.h-today,.h-today img{border-radius:0!important}
+.h-btns button{border-radius:0!important;text-transform:uppercase;font-family:var(--app-heading);font-size:13px;letter-spacing:.03em}
+.h-cats{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;overflow:visible!important}
+.h-cat{border:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;width:auto!important;min-width:0!important}
+.h-cat .ph,.h-cat img{border-radius:0!important}
+.h-cat[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+.h-head h2{text-transform:none}
+.wapwit-app .sample-note,.wapwit-app #app>.grid{max-width:720px;margin-inline:auto}
+.closet-filter .chip,.closet-filter button{border-radius:0!important;border:1px solid var(--ink)!important;text-transform:uppercase;font-family:var(--app-heading);font-size:13px!important;letter-spacing:.03em}
+.closet-filter [aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+.closet-search input,.closet-search select,.closet-search .button,.closet-search button{border-radius:0!important;border-color:var(--ink)!important}
+#app>.grid .tile,#app>.grid article{border-radius:0!important;border:1px solid var(--ink)!important;box-shadow:none!important}
+#app>.grid img{border-radius:0!important}
+#app>.grid .button{border-radius:0!important}
+@media(max-width:600px){.h-cats{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+.add-photo-prev[hidden]{display:none!important}
+#app>.grid .tile-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 10px}
+#app>.grid .tile-actions .button{width:100%;min-height:40px;margin:0!important;padding:0 6px;font-size:12px;text-transform:uppercase;font-family:var(--app-heading);letter-spacing:.02em;border:1px solid var(--ink)!important}
+#app>.grid .tile-actions .button:first-child{background:var(--ink);color:#fff}
+.closet-search{display:grid!important;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.closet-search label{display:grid;gap:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.closet-search input,.closet-search select{height:46px!important;border:1px solid var(--ink)!important;border-radius:0!important;width:100%;box-sizing:border-box}
+.closet-search .button{height:46px;min-height:46px;border-radius:0!important;background:var(--ink)!important;color:#fff!important;text-transform:uppercase;font-family:var(--app-heading);font-size:13px;padding:0 20px}
+@media(max-width:600px){.closet-search{grid-template-columns:1fr 1fr}.closet-search .button{grid-column:1/-1}}
+.wapwit-app .closet-search .button,.wapwit-app #app>.grid .tile-actions .button,.wapwit-app .add-form>.button{border-radius:0!important}
