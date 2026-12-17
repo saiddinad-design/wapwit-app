@@ -160,11 +160,13 @@ function weekRow(offset){
  const key=dayKey(offset);
  const planned=state.schedule[key];
  const event=events[key];
- const date=formatDate(offset,{weekday:'long',day:'numeric',month:'short'});
- return '<li class="week-row"><div><time datetime="'+key+'">'+date+'</time>'+
- (event?'<h2>'+event.name+'</h2>':'')+
- '<p class="muted">'+escapeHtml(planned?.title??'No outfit picked yet')+'</p></div>'+
- '<button class="button" data-day="'+offset+'">'+(planned?'Change outfit':'Pick an outfit')+'</button>'+'</li>';
+ const pics=(planned?.ids||[]).map(item).filter(Boolean).slice(0,3).map(entry=>{const src=entry.image||sampleGarmentPhotos[entry.id];return src?'<img src="'+escapeHtml(src)+'" alt="" loading="lazy">':'';}).join('');
+ return '<li class="wk-day'+(planned?' is-planned':'')+'"><button type="button" data-day="'+offset+'" aria-label="'+escapeHtml(formatDate(offset,{weekday:'long',day:'numeric',month:'long'}))+'">'+
+ '<span class="wk-head"><span class="wk-name">'+formatDate(offset,{weekday:'short'})+'</span><span class="wk-num">'+formatDate(offset,{day:'numeric'})+'</span><span class="wk-mon">'+formatDate(offset,{month:'short'})+'</span></span>'+
+ (event?'<span class="wk-event">'+escapeHtml(event.name)+'</span>':'')+
+ (planned?'<span class="wk-pics">'+pics+'</span><span class="wk-title">'+escapeHtml(planned.title)+'</span><span class="wk-cta">'+L('Change','Değiştir')+'</span>'
+ :'<span class="wk-empty" aria-hidden="true">+</span><span class="wk-cta">'+L('Pick an outfit','Kombin seç')+'</span>')+
+ '</button></li>';
 }
 const currentSeason=['winter','spring','summer','autumn'][Math.floor((dateFor(0).getUTCMonth()+1)%12/3)];
 let seasonFilter=currentSeason;
@@ -222,7 +224,12 @@ function render(){
  if(page==='challenge'){renderChallenge();return;}
  if(page==='sort'){renderSort();return;}
  if(page==='week'){
-  app.innerHTML='<h1>Your week</h1>'+weeklySummary()+'<div class="week-shortcuts"><button class="button primary" data-page="looks">What to wear tomorrow</button><button class="button" data-page="saved">Saved outfits</button></div><ol class="week-list">'+Array.from({length:7},(_,i)=>weekRow(i+1)).join('')+'</ol>';return;
+  const days=Array.from({length:7},(_,i)=>i+1),plannedCount=days.filter(i=>state.schedule[dayKey(i)]).length;
+  app.innerHTML='<div class="wk-top"><h1>Your week</h1><p class="wk-lead">'+L('Pick an outfit for each day. In the morning, just get dressed.','Her güne bir kombin seç. Sabah düşünmeden giyin.')+'</p></div>'+
+  '<div class="wk-progress"><b>'+plannedCount+'/7</b><span>'+L('days planned','gün planlandı')+'</span><span class="wk-bars" aria-hidden="true">'+days.map(i=>'<i'+(state.schedule[dayKey(i)]?' class="on"':'')+'></i>').join('')+'</span></div>'+
+  '<ol class="wk-grid">'+days.map(weekRow).join('')+'</ol>'+
+  weeklySummary()+
+  '<div class="week-shortcuts"><button class="button primary" data-page="looks">What to wear tomorrow</button><button class="button" data-page="saved">Saved outfits</button></div>';return;
  }
  if(page==='saved'){
   app.innerHTML='<div class="section-head"><h1>Saved outfits</h1></div><div class="grid">'+state.favorites.map(index=>'<article class="tile">'+outfitVisual(looks[index],true)+'<div><strong>'+looks[index].title+'</strong></div><button class="button" data-look="'+index+'">View outfit</button></article>').join('')+'</div>'+(!state.favorites.length?'<p class="muted">Save a look with the star and it’ll be here when you need it.</p>':'');return;
