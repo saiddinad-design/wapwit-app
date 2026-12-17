@@ -10,6 +10,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="http"]');if(!a)return;
   let host='';try{host=new URL(a.href).hostname;}catch{return;}
   if(social.test(host)||host===location.hostname)return;
+  if(a.closest('#shop')&&!/[?&]utm_source=/.test(a.href)){try{const u=new URL(a.href);u.searchParams.set('utm_source','wapwit');u.searchParams.set('utm_medium','website');u.searchParams.set('utm_campaign','shop_the_look');a.href=u.href;}catch{}}
   const b=brandOf(a);if(!b)return;
   const all=read(),w=week();all[w]=all[w]||{};all[w][b]=(all[w][b]||0)+1;
   try{localStorage.setItem(KEY,JSON.stringify(all));}catch{}
@@ -34,7 +35,7 @@ if(table){
   const all=read(),rows=[];
   for(const w of Object.keys(all).sort().reverse())for(const [b,n] of Object.entries(all[w]).sort((x,y)=>y[1]-x[1]))rows.push([w,b,n]);
   const body=table.querySelector('tbody');
-  if(!rows.length){const tr=body.insertRow();const td=tr.insertCell();td.colSpan=3;td.textContent='Henüz tıklama yok. Ana sayfadaki bir marka linkine dokun, burada görünsün.';}
+  if(!rows.length){const tr=body.insertRow();const td=tr.insertCell();td.colSpan=3;td.textContent=(typeof L==='function'?L('No clicks yet. Tap a brand link on the homepage and it will show up here.','Henüz tıklama yok. Ana sayfadaki bir marka linkine dokun, burada görünsün.'):'Henüz tıklama yok. Ana sayfadaki bir marka linkine dokun, burada görünsün.');}
   for(const r of rows){const tr=body.insertRow();for(const v of r)tr.insertCell().textContent=String(v);}
 }
 for(const f of document.querySelectorAll('.waitlist')){
