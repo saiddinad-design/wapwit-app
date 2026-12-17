@@ -46,3 +46,4 @@ h3{font-weight:700!important;letter-spacing:-.02em!important}
  .x-battle-copy{order:3;grid-column:1/-1;border-inline:0;border-top:2px solid var(--ink)}
 }
 .x-films img,.x-look,.x-look-pic,.x-look-pic img,.x-look-open{border-radius:0!important}.x-look{border:1px solid var(--ink)!important;box-shadow:none!important}
+.x-look .button,.x-seg,.x-seg button,.x-seg .seg-pill,.x-look-tag,.x-look-save{border-radius:0!important}.x-look .button{text-transform:uppercase;font-family:var(--app-heading);font-size:13px;letter-spacing:.03em}.x-seg{border:1px solid var(--ink)!important}
