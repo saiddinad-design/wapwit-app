@@ -89,3 +89,29 @@ h3{font-weight:700!important;letter-spacing:-.02em!important}
 }
 .wk-grid .wk-day{border:0!important;border-radius:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;min-width:0}.week-shortcuts .button:not(.primary){border:1px solid var(--ink)!important;border-color:var(--ink)!important}
 html{background:#fff!important}
+/* Stil odası: geniş, simetrik, köşeli */
+.wapwit-app .styling-heading{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:18px!important}
+.wapwit-app .styling-heading h1{font-size:clamp(40px,7vw,72px)!important;line-height:1.1!important}
+.wapwit-app .styling-heading p{margin:0!important;color:var(--muted)}
+.edit-switch,.edit-switch button,.edit-switch .seg-pill,.styling-tabs,.styling-tabs button,.styling-tabs .seg-pill{border-radius:0!important}
+.edit-switch,.styling-tabs{border:1px solid var(--ink)!important;box-shadow:none!important;background:#fff!important}
+.styling-tabs button,.edit-switch button{text-transform:uppercase;font-family:var(--app-heading);font-size:13px!important;letter-spacing:.03em}
+.dress-row{border:1px solid var(--ink)!important;border-radius:0!important}
+.dress-row h2{color:var(--ink)!important;text-transform:uppercase;letter-spacing:.1em;font-size:11px!important;font-family:var(--ui,inherit)!important;font-weight:700!important}
+.dress-arrow{border-radius:0!important;border-color:var(--ink)!important;color:var(--ink)!important}
+.dress-bar{border-radius:0!important;border:1px solid var(--ink);box-shadow:0 10px 24px rgb(0 0 0/.12)!important;background:#fff!important}
+.dress-bar .button{border-radius:0!important;text-transform:uppercase;font-family:var(--app-heading);font-size:13px;letter-spacing:.03em;border-color:var(--ink)!important}
+.dress-dice{border-radius:0!important;background:#D0121F!important}
+.dress-mini{border-radius:0!important;border-color:var(--ink)!important}
+.x-hint{text-align:center}
+@media(min-width:900px){
+ .wapwit-app .styling-heading,.wapwit-app .styling-tabs,.wapwit-app .styling-controls,.dress,.dress-bar,.dress-saved,.x-hint{max-width:1100px!important}
+ .dress{grid-template-columns:1fr 1fr;gap:12px}
+ .dress-scroll{--iw:220px}
+ .dress-item img,.dress-item .placeholder{height:220px!important}
+ .dress-item span{font-size:14px}
+ .dress-row{padding:14px 0 12px}
+}
+.wapwit-app .styling-heading>div{display:grid;justify-items:center;gap:6px}.wapwit-app .styling-heading .edit-switch{align-self:center!important;justify-self:center!important;margin:0 auto!important}
+.wapwit-app .styling-heading .edit-switch{display:grid!important;grid-template-columns:1fr 1fr;width:240px;max-width:100%}
+.wapwit-app .styling-heading .edit-switch .seg-pill{display:none!important}.wapwit-app .styling-heading .edit-switch button{width:100%;min-height:38px}.wapwit-app .styling-heading .edit-switch button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
