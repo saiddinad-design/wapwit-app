@@ -27,3 +27,6 @@ h3{font-weight:700!important;letter-spacing:-.02em!important;line-height:1.1}
 .big-footer{background:#0a0a0a}
 .big-footer::after{content:"WAPWIT";display:block;margin:clamp(28px,5vw,56px) 0 -.17em;text-align:center;font-family:var(--display);font-weight:800;font-size:20vw;line-height:.8;letter-spacing:-.035em;color:#fff;white-space:nowrap}
 .footer-memo p,.footer-stores small,.footer-bottom{color:#9a9a9a}
+/* bej/gri kutu paneller kalktı: düz beyaz, üstte ince siyah çizgi */
+.wardrobe-preview,.fit-battle{background:#fff!important;border-radius:0!important;box-shadow:none!important;border-top:2px solid var(--ink)}
+.battle-card{background:#fff!important}
