@@ -1,0 +1,29 @@
+/* Site theme 2 (street-magazine): white, bold Inter Tight headlines (SIL OFL 1.1, self-hosted), black active tab, big footer wordmark. Layout unchanged. Remove the link to restore site-theme.css look. */
+@font-face{font-family:'Inter Tight';font-weight:700;font-display:swap;src:url('fonts/inter-tight-latin-ext-700-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:700;font-display:swap;src:url('fonts/inter-tight-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:swap;src:url('fonts/inter-tight-latin-ext-800-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:swap;src:url('fonts/inter-tight-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#fff;--paper:#fff;--ink:#0a0a0a;--muted:#5c5c5c;--line:#e3e3e3;--brand-tint:#f2f2f2;--display:'Inter Tight','Arial Narrow',Arial,sans-serif}
+body{background:#fff}
+h1,h2,h3,.footer-tagline span,#journal .spot .spot-wear{font-family:var(--display)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:.98}
+h3{font-weight:700!important;letter-spacing:-.02em!important;line-height:1.1}
+.label{font-family:var(--ui);font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:600!important;color:var(--ink)!important}
+.drop-copy .label{color:rgba(255,255,255,.8)!important}
+/* menü: Dazed sekmesi */
+.site-header{border-bottom:2px solid var(--ink)}
+.site-header>nav a{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.01em;padding:6px 8px;text-decoration:none}
+.site-header>nav a:first-child,.site-header>nav a:hover{background:var(--ink);color:#fff}
+@media(max-width:760px){.site-header>nav a{border-radius:0!important;border-color:var(--ink)!important;font-size:12px}}
+/* kartlar: çerçevesiz, köşesiz */
+.product,.battle-card,.wardrobe-feature,.event-film-card,.look-shop,.spot{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.product img,.portfolio-grid img,.look-photo img,.spot img,.event-film-card img,.weekly-grid img,.top-reels img,.battle-card img{border-radius:0!important;background:#efefef}
+/* butonlar: düz siyah, köşesiz; outline -> oklu yazı linki */
+.button{border-radius:0!important;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.button-outline{background:none!important;border:0!important;border-bottom:2px solid var(--ink)!important;padding:4px 0!important;min-height:0}
+.button-outline::after{content:" →"}
+.button-outline:hover{opacity:.6}
+.lang-switch button{border-radius:0!important}
+/* footer: dev logo */
+.big-footer{background:#0a0a0a}
+.big-footer::after{content:"WAPWIT";display:block;margin:clamp(28px,5vw,56px) 0 -.17em;text-align:center;font-family:var(--display);font-weight:800;font-size:20vw;line-height:.8;letter-spacing:-.035em;color:#fff;white-space:nowrap}
+.footer-memo p,.footer-stores small,.footer-bottom{color:#9a9a9a}
