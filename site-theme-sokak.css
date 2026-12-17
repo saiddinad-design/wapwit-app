@@ -48,3 +48,5 @@ h3{font-weight:700!important;letter-spacing:-.02em!important;line-height:1.1}
 #join .join-consent{font-size:13px;line-height:1.45;color:var(--muted)}
 #join .join-form .button{width:100%;height:52px}
 @media(max-width:600px){#join .join-perks{grid-template-columns:1fr}#join .join-perks li+li{border-left:0!important;border-top:1px solid var(--line)!important}}
+/* stretched product links: no press-dip (scale would shrink the click area mid-click) */.product .button[data-affiliate-id].dip,.product .button[data-affiliate-id].spring{scale:none!important}
+.product>div{height:auto!important;min-height:0!important;flex:1 1 auto;display:flex;flex-direction:column;padding:10px 12px 12px}.product>div>.button{margin-top:auto}.product .product-price{margin:4px 0 10px}
