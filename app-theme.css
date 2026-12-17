@@ -146,3 +146,7 @@ html{background:#fff!important}
  .sort-actions{align-self:auto!important}
 }
 @media(max-width:899px){.sort-card img,.sort-card .placeholder{max-height:36vh;aspect-ratio:auto;height:36vh}.sort-room{padding-bottom:110px}}
+.sort-room>.link-button{display:block;width:100%;min-height:46px;margin:10px 0 0;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);text-decoration:none!important;text-transform:uppercase;font:700 12px/46px var(--app-heading);letter-spacing:.06em;text-align:center;cursor:pointer}
+.sort-room>.link-button:hover{background:var(--ink);color:#fff}
+.sort-hint{font-size:12px!important;color:var(--muted)}
+@media(min-width:900px){.sort-room{grid-template-areas:"head head" "stage ." "stage actions" "stage stop" "stage hint" "stage ."!important}.sort-room>.link-button{justify-self:stretch!important;margin-top:0}.sort-hint{text-align:center!important}}
