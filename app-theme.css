@@ -1,0 +1,21 @@
+/* App theme 2: same street-magazine look as the site (white, black, bold Inter Tight headings). Remove the link in app.html to go back. */
+@import url('site-theme-sokak-fonts.css');
+:root{--brand-blue:#0a0a0a;--brand-blue-hover:#000;--brand-tint:#f2f2f2;--ink:#0a0a0a;--bg:#fff;--line:#e3e3e3;--muted:#5c5c5c;--deep:#0a0a0a;--app-heading:'Inter Tight','Arial Narrow',Arial,sans-serif}
+body,.wapwit-app{background:#fff}
+h1,h2,h3{font-family:var(--app-heading)!important;font-weight:800!important;letter-spacing:-.035em!important}
+h3{font-weight:700!important;letter-spacing:-.02em!important}
+/* header */
+.lang-switch{border:1px solid var(--ink)!important;border-radius:0!important;background:#fff!important}
+.lang-switch button{border-radius:0!important;color:var(--ink)}
+.lang-switch button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+.lang-switch button:focus-visible{outline-color:var(--ink)!important}
+.site-link{border-radius:0!important;border-color:var(--ink)!important;color:var(--ink)!important;text-transform:uppercase;font-family:var(--app-heading);letter-spacing:.01em}
+/* olive gradients and glows -> black */
+.daily-card,.h-streak,.x-hero{background:#0a0a0a!important;box-shadow:none!important}
+.styling-controls .button.primary,.styling-actions .button.primary,.mix-option[aria-pressed=true],.explore-battle-photos span,.explore-link,.wapwit-app .app-dock .dock-create .dock-mark{box-shadow:none!important}
+/* dock */
+.wapwit-app .app-dock{background:rgb(10 10 10/.92)!important;box-shadow:0 14px 34px rgb(0 0 0/.28)!important}
+.wapwit-app .app-dock button{color:#d9d9d9}
+.app-dock button[aria-current=page] .dock-mark{background:#fff;color:#0a0a0a}
+.wapwit-app{--cream:#fff;--deep:#0a0a0a;--wine:#0a0a0a;background:#fff!important}
+.wapwit-app .app-bar{background:rgb(255 255 255/.94)!important;border-bottom:2px solid var(--ink)}
