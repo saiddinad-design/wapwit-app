@@ -19,4 +19,6 @@ h3{font-weight:700!important;letter-spacing:-.02em!important}
 .app-dock button[aria-current=page] .dock-mark{background:#fff;color:#0a0a0a}
 .wapwit-app{--cream:#fff;--deep:#0a0a0a;--wine:#0a0a0a;background:#fff!important}
 .wapwit-app .app-bar{background:rgb(255 255 255/.94)!important;border-bottom:2px solid var(--ink)}
-:root,.wapwit-app{--smoke:rgb(200 68 42/.9);--smoke-edge:rgb(255 255 255/.22)}
+:root,.wapwit-app{--smoke:rgb(208 18 31/.9);--smoke-edge:rgb(255 255 255/.22)}
+:root{--brand-red:#D0121F;--brand-sky:#D0121F;--brand-red-hover:#B00E1A}
+.x-chal svg{fill:#fff;stroke:#D0121F}
